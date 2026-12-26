@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06mXMUlB6+0ie9HUHnqGuzDitL9yzBgN0/v/XFxZsGM=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-E2cqAnEGJUCjNKQ9dw+/gDDgB4g1q39bJOOhYfukcAQ=' 'sha256-bMhFe5kKGX7ICI3k63LpuVHQGX4LpcfCmgAsDlZEWpA=' 'sha256-n6MtOsHlgdNudiGdA3cb4iW6NBpqfqRQ0Njj5U1IY3c=' 'sha256-R+ho7zKaDaA30eW0vCFJRBQfbvUt5I8cLR8ejS0FgPk=' 'sha256-p/ybG+pLYeEYh9TqMOLL0DjzvAUFM4Non5B58kqE9jQ=' 'sha256-oDR+do02q0KdaSyw73y6E+xnxXor6mecydZw6VVSiUM=' 'sha256-ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I='; style-src 'sha256-Lv2bRaPzdjbdtEVZ9slpIQIgH/nN7ViL7YYxK7FWYBE='; font-src data:; img-src 'self' blob: data: https://www.gutenberg.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://gutendex.com; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; trusted-types sbt; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06mXMUlB6+0ie9HUHnqGuzDitL9yzBgN0/v/XFxZsGM=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-E2cqAnEGJUCjNKQ9dw+/gDDgB4g1q39bJOOhYfukcAQ=' 'sha256-bMhFe5kKGX7ICI3k63LpuVHQGX4LpcfCmgAsDlZEWpA=' 'sha256-n6MtOsHlgdNudiGdA3cb4iW6NBpqfqRQ0Njj5U1IY3c=' 'sha256-3EjTEO1E1IZUsIrcle1mBPvFjUO5ZXUJs+p9eO0qYk4=' 'sha256-vnNSdxcmVOAjK48SvpkGbx44wqWI3PoMRAFIcbfKp40=' 'sha256-El/2FOAMXdcKNGIleq3nqJTvn33PMqGZYiDYwZtIZxQ=' 'sha256-ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I='; style-src 'sha256-+2hQeayzc3BJrG5aUUYEJ+iNFBa3fmKRxpx9BpG8wY4='; font-src data:; img-src 'self' blob: data: https://www.gutenberg.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://gutendex.com; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; trusted-types sbt; require-trusted-types-for 'script'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Baca buku dalam bahasa anda. Import EPUB, terjemah dengan AI, dan baca dwibahasa.">
@@ -248,6 +248,7 @@ div.cover:hover .b3{transform:rotateY(12deg) translateY(-6px)}
 .v-stack .pair.scan,.v-trans .pair.scan,.v-orig .pair.scan{grid-template-columns:1fr;gap:.8rem}.v-trans .pair.scan.no .tr{display:block}.v-trans .scan details{display:none}
 #print img{display:block;max-width:100%;max-height:22cm;margin:0 auto .8em;break-inside:avoid}
 @media(max-width:599px){.pair.scan,.v-side .pair.scan{grid-template-columns:1fr;gap:.8rem}}
+.secs{font-weight:400;color:var(--m);font-variant-numeric:tabular-nums}
 </style>
 <script>'use strict';
 /* Dimuatkan dahulu: perlindungan clickjacking, Trusted Types dan tema. */
@@ -807,17 +808,40 @@ SB.pdf = (() => {
   }
 
   /* Gabungkan cebisan teks PDF kepada baris, kemudian perenggan */
+  const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
   function lines(content) {
     const out = []; let cur = null;
     for (const it of content.items) {
       if (it.str === undefined) continue;
-      const h = Math.hypot(it.transform[2], it.transform[3]) || it.height || 10, x = it.transform[4], y = it.transform[5];
-      if (!cur || Math.abs(y - cur.y) > Math.max(h, cur.h) * 0.6 || (x < cur.end - h * 4 && it.dir !== 'rtl')) { if (!it.str.trim()) continue; cur = { x, y, h, end: x + it.width, left: x, text: '' }; out.push(cur); }
-      else if (it.dir !== 'rtl' && x - cur.end > h * 0.18 && !/\s$/.test(cur.text) && !/^\s/.test(it.str)) cur.text += ' ';
-      cur.text += it.str; cur.end = Math.max(cur.end, x + it.width); cur.left = Math.min(cur.left, x); if (it.str.trim()) cur.h = Math.max(cur.h * 0.5, h);
-      if (it.hasEOL) cur.text += ' ';
+      const h = Math.hypot(it.transform[2], it.transform[3]) || it.height || 10, x = it.transform[4], y = it.transform[5], rtl = RTL.test(it.str);
+      if (!cur || Math.abs(y - cur.y) > Math.max(h, cur.h) * 0.6 || (x < cur.end - h * 4 && !rtl && !cur.rtl)) { if (!it.str.trim()) continue; cur = { y, h, end: x + it.width, left: x, rtl, items: [] }; out.push(cur); }
+      cur.items.push({ x, w: it.width, h, t: it.str + (it.hasEOL && !rtl && !cur.rtl ? ' ' : '') }); cur.rtl = cur.rtl || rtl;
+      cur.end = Math.max(cur.end, x + it.width); cur.left = Math.min(cur.left, x); if (it.str.trim()) cur.h = Math.max(cur.h * 0.5, h);
     }
-    return out.map((l) => ({ ...l, text: l.text.replace(/\s+/g, ' ').trim() })).filter((l) => l.text);
+    return out.map((l) => {
+      const letters = l.items.map((i) => i.t).join(''), ar = (letters.match(new RegExp(RTL, 'g')) || []).length, isRtl = ar > 0 && ar >= (letters.match(/[A-Za-z]/g) || []).length;
+      return { ...l, rtl: isRtl, text: (isRtl ? rightToLeft(l.items) : leftToRight(l.items)).replace(/[\ufb50-\ufdff\ufe70-\ufefc]+/g, (m) => m.normalize('NFKC')).replace(/\s+/g, ' ').trim() };
+    }).filter((l) => l.text);
+  }
+  function leftToRight(items) {
+    let t = '', end = null;
+    for (const i of items) { if (end !== null && i.x - end > i.h * 0.18 && !/\s$/.test(t) && !/^\s/.test(i.t)) t += ' '; t += i.t; end = Math.max(end ?? -1e9, i.x + i.w); }
+    return t;
+  }
+  function rightToLeft(items) { // susun semula daripada kedudukan sebenar pada halaman; nombor dan perkataan Latin kekal kiri ke kanan
+    const s = items.filter((i) => i.t && (i.w > 0 || i.t.trim())).sort((a, b) => b.x + b.w / 2 - a.x - a.w / 2), runs = [];
+    for (const i of s) {
+      const ltr = /[A-Za-z0-9\u0660-\u0669]/.test(i.t) && !RTL.test(i.t.replace(/[\u0660-\u0669]/g, '')), last = runs.at(-1);
+      if (ltr && last?.ltr && last.items.at(-1).x - i.x - i.w < i.h * 0.18) last.items.push(i); else runs.push({ ltr, items: [i] });
+    }
+    let t = '', left = null;
+    for (const r of runs) {
+      const right = Math.max(...r.items.map((i) => i.x + i.w)), h = r.items[0].h;
+      if (left !== null && left - right > h * 0.14 && !/\s$/.test(t)) t += ' ';
+      t += (r.ltr ? r.items.reverse() : r.items).map((i) => i.t).join('');
+      left = Math.min(...r.items.map((i) => i.x));
+    }
+    return t;
   }
   const med = (a) => (a.length ? [...a].sort((x, y) => x - y)[a.length >> 1] : 0);
   const END = /[.!?…:。！？؟۔]["”’»」)\]]*$/;
@@ -829,17 +853,28 @@ SB.pdf = (() => {
   }
   function paragraphs(ls) {
     const out = []; if (!ls.length) return out;
+    if (ls.filter((l) => l.rtl).length > ls.length / 2) ls = ls.map((l) => ({ ...l, left: -l.end, end: -l.left })); // cermin: baris Arab bermula di kanan
     const gaps = ls.slice(1).map((l, i) => ls[i].y - l.y).filter((g) => g > 0), gap = med(gaps), left = med(ls.map((l) => l.left)), right = med(ls.map((l) => l.end)), wide = right - left;
+    const widest = Math.max(...ls.map((l) => l.end - l.left)), verse = ls.length > 2 && ls.filter((l) => l.end - l.left < widest * 0.8).length > ls.length * 0.4; // syair atau senarai: kekalkan setiap baris
     let cur = null, prev = null;
     for (const l of ls) {
       const d = prev && prev.y - l.y;
-      const brk = !prev || d > gap * 1.45 || Math.abs(l.h - prev.h) > prev.h * 0.18 || (l.left > left + l.h * 0.9 && l.left < left + wide * 0.25 && prev.left <= left + l.h * 0.5 && END.test(prev.text)) || (END.test(prev.text) && prev.end < right - wide * 0.2) || /^[•▪●–]\s/.test(l.text);
+      const brk = !prev || verse || d > gap * 1.45 || Math.abs(l.h - prev.h) > prev.h * 0.18 || (l.left > left + l.h * 0.9 && l.left < left + wide * 0.25 && prev.left <= left + l.h * 0.5 && END.test(prev.text)) || (END.test(prev.text) && prev.end < right - wide * 0.2) || /^[•▪●–]\s/.test(l.text);
       const jump = prev && d < 0; // lajur baharu: teruskan ayat jika belum tamat
-      if (jump ? END.test(prev.text) : brk) { cur = { text: l.text, h: l.h }; out.push(cur); } else cur.text = join(cur.text, l.text);
+      if (jump && !verse ? END.test(prev.text) : brk) { cur = { text: l.text, h: l.h }; out.push(cur); } else cur.text = join(cur.text, l.text);
       prev = l;
     }
     return out;
   }
+
+  /* Banyak PDF Arab menyimpan ligatur terbalik (املرزوقي untuk المرزوقي, اهلل untuk الله) atau tanpa jarak antara perkataan */
+  function arabicStats(t, s) {
+    s.bad += (t.match(/ا[محجخ]ل|اهلل|هلل(?=\s|$)|إال|األ|اإل/g) || []).length;
+    s.good += (t.match(/ال[محجخ]|الله|لله|إلا|الأ|الإ/g) || []).length;
+    for (const w of t.match(/[\u0621-\u064a\u064b-\u0652]+/g) || []) { s.words++; if (w.replace(/[\u064b-\u0652]/g, '').length > 13) s.long++; }
+  }
+  const arabicBroken = (s) => (s.bad > 2 && s.bad > s.good * 0.5) || (s.words > 15 && s.long > s.words * 0.08);
+  const mostlyArabic = (t) => (t.match(/[\u0600-\u06ff\ufb50-\ufefc]/g) || []).length > t.replace(/\s/g, '').length * 0.4;
 
   /* Bahagian halaman yang diliputi gambar terbesar (0..1) */
   async function pictureArea(page, lib, vp) {
@@ -873,13 +908,15 @@ SB.pdf = (() => {
       let doc;
       try { doc = await Promise.race([task.promise, dead]); } catch (e) { throw e.friendly ? e : oops(e.name === 'PasswordException' ? 'PDF ini berkunci kata laluan. Buka kuncinya dahulu.' : 'Fail PDF ini rosak atau tidak sah.'); }
       if (doc.numPages > MAX_PAGES) throw oops(`PDF ini melebihi ${MAX_PAGES} halaman. Bahagikan kepada beberapa fail.`);
-      const pages = []; let cover = null;
+      const pages = [], ar = { bad: 0, good: 0, words: 0, long: 0 }; let cover = null;
+      for (let n = 1; mode !== 'image' && n <= Math.min(doc.numPages, 15); n++) { stop(); const t = lines(await (await doc.getPage(n)).getTextContent()).map((l) => l.text).join('\n'); if (mostlyArabic(t)) arabicStats(t, ar); }
+      const broken = arabicBroken(ar);
       for (let n = 1; n <= doc.numPages; n++) {
         stop(); progress(n, doc.numPages);
         const page = await doc.getPage(n), vp = page.getViewport({ scale: 1 });
         if (n === 1) cover = (await draw(page, 640, 0.8)).blob;
         const ls = mode === 'image' ? [] : lines(await page.getTextContent()), all = ls.map((l) => l.text).join('');
-        const junk = (all.match(/[\ufffd\ue000-\uf8ff]/g) || []).length > all.length * 0.08;
+        const junk = (broken && mostlyArabic(all)) || (all.match(/[\ufffd\ue000-\uf8ff]/g) || []).length > all.length * 0.08;
         const area = mode === 'image' ? 1 : await pictureArea(page, lib, vp).catch(() => 0);
         const enough = all.replace(/[\s\d]/g, '').length;
         if (mode === 'image' || junk || (enough < 25 && area > 0.12)) pages.push({ scan: await draw(page, 1700, 0.82) });
@@ -947,6 +984,7 @@ SB.api = (() => {
       });
     } catch (e) {
       if (signal?.aborted) throw Object.assign(new Error('Dihentikan'), { code: 'ABORT' });
+      if (timeout.aborted) throw Object.assign(new Error('Pelayan mengambil masa lebih 3 minit.'), { code: 'NET' });
       throw Object.assign(new Error(navigator.onLine ? 'Backend tidak dapat dihubungi. Semak URL dan pastikan akses deployment ditetapkan kepada “Anyone”.' : 'Tiada sambungan internet.'), { code: 'NET' });
     }
     let out;
@@ -1099,7 +1137,7 @@ SB.api = (() => {
     if (!/\.pdf$/i.test(file.name)) { toast('Membuka buku…'); return addBook(await io.fromFile(file)); }
     if (job) return toast('Tunggu terjemahan semasa selesai dahulu.');
     const mode = select('Cara membaca PDF', [['auto', 'Automatik (disyorkan)'], ['image', 'Semua halaman sebagai gambar']], 'auto');
-    const ok = await dialog('Tambah PDF', h('div', { class: 'stack' }, h('label', { class: 'f' }, 'Cara membaca', mode), h('p', { class: 'hint' }, 'Automatik mengambil teks terus daripada PDF dan mengenal pasti halaman imbasan. Pilih “gambar” untuk komik, jadual, susun atur dua lajur, atau PDF Arab dan Jawi yang hurufnya bercelaru. Halaman gambar menggunakan lebih banyak kuota AI.')), [['Batal', null, 'plain'], ['Buka PDF', true, 'pri']]);
+    const ok = await dialog('Tambah PDF', h('div', { class: 'stack' }, h('label', { class: 'f' }, 'Cara membaca', mode), h('p', { class: 'hint' }, 'Automatik mengambil teks terus daripada PDF, dan mengenal pasti halaman imbasan serta tulisan Arab yang rosak. Pilih “gambar” untuk komik, jadual, susun atur dua lajur, atau PDF Arab dan Jawi yang hurufnya bercelaru. Halaman gambar menggunakan lebih banyak kuota AI.')), [['Batal', null, 'plain'], ['Buka PDF', true, 'pri']]);
     if (!ok || job) return;
     const ctl = new AbortController(); job = { ctl };
     try {
@@ -1332,13 +1370,16 @@ SB.api = (() => {
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('full'); });
 
   /* ── Terjemahan ── */
+  let jobAt = 0, jobTick = 0;
   function drawJob(text, ratio) {
     const box = $('#job');
+    clearInterval(jobTick);
+    if (text) { jobAt = Date.now(); jobTick = setInterval(() => { const n = Math.round((Date.now() - jobAt) / 1000), el = $('.secs', box); if (el && n > 4) el.textContent = ` ${n} saat`; }, 1000); }
     if (!text) { box.hidden = true; return box.replaceChildren(); }
     box.hidden = false;
     const m = h('i'); m.style.transform = `scaleX(${ratio})`;
     const mini = $('.mini', box) || h('span', { class: 'mini', 'aria-hidden': 'true' }, h('i'), h('i'));
-    box.replaceChildren(mini, h('div', {}, h('b', {}, text), h('div', { class: 'meter', role: 'progressbar', 'aria-label': 'Kemajuan terjemahan', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(ratio * 100) }, m)), btn('Henti', () => job?.ctl.abort(), 'danger', 'stop'));
+    box.replaceChildren(mini, h('div', {}, h('b', {}, text, h('span', { class: 'secs' })), h('div', { class: 'meter', role: 'progressbar', 'aria-label': 'Kemajuan terjemahan', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(ratio * 100) }, m)), btn('Henti', () => job?.ctl.abort(), 'danger', 'stop'));
   }
   const wait = (ms, sig) => new Promise((res, rej) => { const t = setTimeout(res, ms); sig.addEventListener('abort', () => { clearTimeout(t); rej(Object.assign(new Error('Dihentikan'), { code: 'ABORT' })); }, { once: true }); });
 
@@ -1390,7 +1431,7 @@ SB.api = (() => {
               try { await readPage(i); break; } catch (e) {
                 if (!['RATE', 'BUSY', 'NET', 'AI_EMPTY'].includes(e.code) || (e.code === 'NET' && !navigator.onLine)) throw e;
                 if (t === 2) { if (e.code === 'AI_EMPTY') { missed++; break; } throw e; }
-                if (e.code === 'RATE') drawJob('Menunggu giliran pelayan…', (k + a / todo.length) / need.length);
+                drawJob(`Percubaan ${t + 2}/3: ${e.message}`, (k + a / todo.length) / need.length);
                 await wait(e.code === 'RATE' ? 20000 : e.code === 'AI_EMPTY' ? 800 : 3000 * (t + 1), sig);
               }
             }
@@ -1417,7 +1458,7 @@ SB.api = (() => {
               await refresh(rec, got);
             } catch (e) {
               if (!['RATE', 'BUSY', 'NET', 'AI_EMPTY'].includes(e.code) || t === 3 || (e.code === 'NET' && !navigator.onLine)) { if (e.code === 'AI_EMPTY') break; throw e; }
-              drawJob(e.code === 'RATE' ? 'Menunggu giliran pelayan…' : 'Mencuba semula…', (k + a / todo.length) / need.length);
+              drawJob(`Percubaan ${t + 2}/4: ${e.message}`, (k + a / todo.length) / need.length);
               await wait(e.code === 'RATE' ? 20000 : e.code === 'AI_EMPTY' ? 800 : 3000 * (t + 1), sig);
             }
           }
