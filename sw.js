@@ -1,6 +1,6 @@
 'use strict';
 /* Rangkaian dahulu (sentiasa versi terkini), cache apabila luar talian. Hanya fail aplikasi sendiri. */
-const CACHE = 'sbt-v12-satu';
+const CACHE = 'sbt-v13-satu';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

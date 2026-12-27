@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06mXMUlB6+0ie9HUHnqGuzDitL9yzBgN0/v/XFxZsGM=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-YmPg1xye60dTBtHWvqpxoNMHw05PQPtURk8CWdYlOfE=' 'sha256-V77BfUWrX7u0ssP7uyXDMJm+XQoBNg8ZlV5ge31kd1c=' 'sha256-KAEveT1ycU1sBP3sO5j53lyheFXts0oi9SQkKa3S4i0=' 'sha256-IfPADDN3WkzOk7NnNf5xl8QWh9xfAyPX21w4lzNik3w=' 'sha256-AYdEYAlqFZgZfirZqeHU3Ns+DsV+0seH5kV5vHOJCRA=' 'sha256-tiSBk6lieFAUv+2mhpRfHOPqHIsSJjoHsDgbDbwxb0U=' 'sha256-44uH3C43rOgDTLj5T5tVRPrQss2yuDEx+mV0scprVQE=' 'sha256-lp5bM4ZWg3ty2dfn9V03Zbi8QdKu3a7sgE7u+AtnAb0=' 'sha256-ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I='; style-src 'sha256-YxVPV9/mhOykcmIVYtzwsVChaS/TdJavh2vX+K5wjaU='; font-src data:; img-src 'self' blob: data: https://www.gutenberg.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://gutendex.com; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; trusted-types sbt; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06mXMUlB6+0ie9HUHnqGuzDitL9yzBgN0/v/XFxZsGM=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-YmPg1xye60dTBtHWvqpxoNMHw05PQPtURk8CWdYlOfE=' 'sha256-3sHxSA4UNAo5zi5RPLme7sVlG4WQVtv9gjJnehAnLP4=' 'sha256-KAEveT1ycU1sBP3sO5j53lyheFXts0oi9SQkKa3S4i0=' 'sha256-IfPADDN3WkzOk7NnNf5xl8QWh9xfAyPX21w4lzNik3w=' 'sha256-AYdEYAlqFZgZfirZqeHU3Ns+DsV+0seH5kV5vHOJCRA=' 'sha256-tiSBk6lieFAUv+2mhpRfHOPqHIsSJjoHsDgbDbwxb0U=' 'sha256-EQomMkX/e1CPCZQxmkQpTRlYGn6rsg8lDmBhju075NU=' 'sha256-GwFyMiKy4gVUDM6BvpeW6mTl72yoCgSWuU9s7qLY66Q=' 'sha256-ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I='; style-src 'sha256-DPLbjodQlR2QQJa30gJcz4HdRnsWPXQ1bmXHHBsc4eY='; font-src data:; img-src 'self' blob: data: https://www.gutenberg.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://gutendex.com; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; trusted-types sbt; require-trusted-types-for 'script'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Baca buku dalam bahasa anda. Import EPUB, terjemah dengan AI, dan baca dwibahasa.">
@@ -254,7 +254,7 @@ div.cover:hover .b3{transform:rotateY(12deg) translateY(-6px)}
 /* ── Studio bina buku ── */
 .bk-studio{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1.2rem;align-items:start}.bk-top{grid-column:1/-1;align-items:center;justify-content:space-between}.bk-status{color:var(--mut);font-weight:700}
 .bk-stage{position:sticky;top:5.5rem;background:color-mix(in srgb,var(--soft) 70%,var(--bg));border:1px solid var(--bd);border-radius:1.2rem;overflow:hidden}
-.bk-view{height:calc(100dvh - 8rem);overflow:auto;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:18px 0;transition:opacity .2s}.bk-view.busy{opacity:.45}
+.bk-view{height:calc(100dvh - 12rem);overflow:auto;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:18px 0;transition:opacity .2s}.bk-view.busy{opacity:.45}
 .bk-slot{width:calc(var(--sw)*var(--k));height:calc(var(--sh)*var(--k));overflow:hidden;content-visibility:auto;contain-intrinsic-size:calc(var(--sw)*var(--k)) calc(var(--sh)*var(--k));box-shadow:0 6px 20px rgba(8,24,56,.22);flex:none}.bk-slot.gap{display:none}.bk-view.two .bk-slot.gap{display:block;box-shadow:none}
 .bk-slot>.bk-page{transform:scale(var(--k));transform-origin:0 0}[dir=rtl]>.bk-slot>.bk-page{transform-origin:100% 0}
 .bk-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:.6rem}.bk-sw{display:grid;gap:.35rem;justify-items:center;text-align:center;font-size:.85rem;line-height:1.2;cursor:pointer;padding:.5rem .3rem;border-radius:.8rem;border:2px solid transparent}.bk-sw:has(:checked){border-color:var(--pri);background:var(--soft)}.bk-sw:has(:focus-visible){outline:3px solid var(--sun)}.bk-sw input{position:absolute;opacity:0;pointer-events:none}
@@ -273,13 +273,13 @@ div.cover:hover .b3{transform:rotateY(12deg) translateY(-6px)}
 .bk-ceria{--a:#c4224b;--gd:#e3892b;--oc:#7a1f8a;--tc:#23304a;--paper:#fff;--deep:#2a6fb8}
 .bk-jimat{--a:#000;--gd:#777;--oc:#000;--tc:#222;--paper:#fff;--deep:#fff}
 .bk-measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:0;height:0;overflow:hidden;contain:strict}
-.bk-page{position:relative;overflow:hidden;background:var(--paper);color:var(--tc);font-family:Literata,Naskh,Georgia,"Noto Serif",serif;line-height:1.5;text-rendering:geometricPrecision;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-sizing:border-box;padding:calc(16*var(--u)) calc(13*var(--u)) calc(16*var(--u)) calc(13*var(--u));--out:calc(13*var(--u));--in:calc(18*var(--u))}
-.bk-page.recto{padding-left:calc(15.5*var(--u));padding-right:calc(10.5*var(--u))}.bk-page.verso{padding-left:calc(10.5*var(--u));padding-right:calc(15.5*var(--u))}
+.bk-page{position:relative;overflow:hidden;background:var(--paper);color:var(--tc);font-family:Literata,Naskh,Georgia,"Noto Serif",serif;line-height:calc(var(--lb,1.5)*var(--bk-lh,1));text-rendering:geometricPrecision;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-sizing:border-box;padding:calc(16*var(--u)*max(.85,var(--bk-mg,1))) calc(13*var(--u)*var(--bk-mg,1));--out:calc(13*var(--u));--in:calc(18*var(--u))}
+.bk-page.recto{padding-left:calc(15.5*var(--u)*var(--bk-mg,1));padding-right:calc(10.5*var(--u)*var(--bk-mg,1))}.bk-page.verso{padding-left:calc(10.5*var(--u)*var(--bk-mg,1));padding-right:calc(15.5*var(--u)*var(--bk-mg,1))}
 .bk-page *{box-sizing:border-box}.bk-b{height:100%;position:relative}
 .bk-page p,.bk-page h1,.bk-page h2,.bk-page figure{margin:0}
-.bk-page .ar{font-family:Naskh,Literata,serif;font-size:1.32em;line-height:1.85}.bk-page .cjk{line-height:1.75;font-family:Literata,"Noto Serif CJK SC","Songti SC","Yu Mincho",serif}
+.bk-page .ar{font-family:Naskh,Literata,serif;font-size:1.32em;line-height:calc(1.85*var(--bk-lh,1))}.bk-page .cjk{line-height:calc(1.75*var(--bk-lh,1));font-family:Literata,"Noto Serif CJK SC","Songti SC","Yu Mincho",serif}
 .bk-page h1.ar,.bk-page h2.ar{font-family:Naskh,serif;line-height:1.5}
-.bk-pair{padding-bottom:.85em}.bk-pair.more{padding-bottom:.45em}.bk-o{color:var(--oc);font-weight:600;white-space:pre-line}.bk-t{white-space:pre-line;text-align:start;hyphens:auto}.bk-o+.bk-t{margin-top:.22em}
+.bk-pair{padding-bottom:calc(.85em*var(--bk-pg,1))}.bk-pair.more{padding-bottom:calc(.45em*var(--bk-pg,1))}.bk-page .bk-o{font-size:calc(1em*var(--bk-so,1))}.bk-page .bk-o.ar{font-size:calc(1.32em*var(--bk-so,1))}.bk-page .bk-t{font-size:calc(1em*var(--bk-st,1))}.bk-page .bk-t.ar{font-size:calc(1.32em*var(--bk-st,1))}.bk-o{color:var(--oc);font-weight:600;white-space:pre-line}.bk-t{white-space:pre-line;text-align:start;hyphens:auto}.bk-page .bk-o+.bk-t{margin-top:var(--bk-og,.2em)}
 .bk-pair:not(.cols):not(.solo) .bk-t,.bk-pair.cont.solo .bk-t{padding-inline-start:.9em;border-inline-start:.13em solid var(--gd)}
 .bk-pair.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4em}.bk-pair.cols .bk-t{margin:0;padding-inline-start:.9em;border-inline-start:.08em solid var(--gd)}
 .bk-pair.cols.solo{grid-template-columns:1fr}
@@ -295,18 +295,27 @@ div.cover:hover .b3{transform:rotateY(12deg) translateY(-6px)}
 .bk-tt{max-width:100%}.bk-page h1{font:800 3.1em/1.15 Literata,Naskh,serif;color:#fff;text-wrap:balance}.bk-kicker{letter-spacing:.06em;color:var(--lt,#f3cd7c);font-weight:600}.bk-by{font-size:1.3em}.bk-langs{color:var(--lt,#f3cd7c);font-weight:600}.bk-maker{margin-top:1.4em!important}
 /* Kitab */
 .bk-kitab:not(.bk-is-cover):not(.bk-is-back)::before{content:"";position:absolute;inset:calc(5*var(--u));border:calc(.35*var(--u)) solid var(--gd);outline:calc(.18*var(--u)) solid var(--gd);outline-offset:calc(-1.5*var(--u))}.bk-kitab .bk-h{top:calc(9*var(--u))}.bk-kitab .bk-f{bottom:calc(8.5*var(--u))}.bk-kitab{padding-top:calc(18*var(--u));padding-bottom:calc(18*var(--u))}
-.bk-kitab .bk-pair:not(.cols) .bk-o{text-align:center;font-size:1.12em}.bk-kitab .bk-pair:not(.cols) .bk-o.ar{font-size:1.5em}.bk-kitab .bk-pair:not(.cols) .bk-t{border:0;padding:0 1em;text-align:center}.bk-kitab .bk-pair:not(.cols):not(.more)::after{content:"";display:block;width:.4em;height:.4em;margin:.8em auto 0;background:var(--gd);transform:rotate(45deg)}
+.bk-kitab .bk-pair:not(.cols) .bk-o{text-align:center;font-size:calc(1.12em*var(--bk-so,1))}.bk-kitab .bk-pair:not(.cols) .bk-o.ar{font-size:calc(1.5em*var(--bk-so,1))}.bk-kitab .bk-pair:not(.cols) .bk-t{border:0;padding:0 1em;text-align:center}.bk-kitab .bk-pair:not(.cols):not(.more)::after{content:"";display:block;width:.4em;height:.4em;margin:calc(.8em*var(--bk-pg,1)) auto 0;background:var(--gd);transform:rotate(45deg)}
 /* Moden */
 .bk-moden{font-family:Atkinson,Naskh,system-ui,sans-serif}.bk-moden .bk-ch{text-align:start}.bk-moden .bk-ch h2,.bk-moden h1{font-family:Bricolage,Naskh,sans-serif}.bk-moden .bk-ch h2{font-size:2.1em}.bk-moden .bk-n{border:0;height:auto;font:800 3.4em/1 Bricolage,sans-serif;color:color-mix(in srgb,var(--a) 28%,#fff);margin:0;min-width:0;display:block;text-align:start}.bk-moden .bk-ch .bk-orn{width:22%;margin-inline:0}.bk-moden .bk-ch .bk-orn b{display:none}.bk-moden .bk-o{font-weight:700}
 /* Ceria */
-.bk-ceria{font-family:Atkinson,Naskh,system-ui,sans-serif;line-height:1.6}.bk-ceria .bk-ch h2,.bk-ceria h1{font-family:Bricolage,Naskh,sans-serif}.bk-ceria .bk-n{background:#ffd84d;border-color:#ffd84d;color:#23304a}.bk-ceria .bk-pair{background:#e9f4ff;border-radius:.9em;padding:.7em .9em;margin-bottom:.8em}.bk-ceria .bk-pair:nth-child(3n+1){background:#fff1d9}.bk-ceria .bk-pair:nth-child(3n){background:#e8f9ea}.bk-ceria .bk-pair:not(.cols) .bk-t{border:0;padding:0}.bk-ceria .bk-o+.bk-t{margin-top:.35em}.bk-ceria.bk-is-cover,.bk-ceria.bk-is-back{background:var(--sky,linear-gradient(160deg,#2a6fb8,#7a3fa8 60%,#c4224b));--gd:#ffd84d}
+.bk-ceria{font-family:Atkinson,Naskh,system-ui,sans-serif;--lb:1.6}.bk-ceria .bk-ch h2,.bk-ceria h1{font-family:Bricolage,Naskh,sans-serif}.bk-ceria .bk-n{background:#ffd84d;border-color:#ffd84d;color:#23304a}.bk-ceria .bk-pair{background:#e9f4ff;border-radius:.9em;padding:.7em .9em;margin-bottom:calc(.8em*var(--bk-pg,1))}.bk-ceria .bk-pair:nth-child(3n+1){background:#fff1d9}.bk-ceria .bk-pair:nth-child(3n){background:#e8f9ea}.bk-ceria .bk-pair:not(.cols) .bk-t{border:0;padding:0}.bk-page.bk-ceria .bk-o+.bk-t{margin-top:var(--bk-og,.35em)}.bk-ceria.bk-is-cover,.bk-ceria.bk-is-back{background:var(--sky,linear-gradient(160deg,#2a6fb8,#7a3fa8 60%,#c4224b));--gd:#ffd84d}
 /* Jimat dakwat */
 .bk-jimat .bk-orn b{background:var(--a)}.bk-jimat.bk-is-cover,.bk-jimat.bk-is-back{background:var(--paper);color:#000}.bk-jimat h1,.bk-jimat .bk-kicker,.bk-jimat .bk-langs{color:var(--a)}.bk-jimat.bk-is-cover::after{display:none}
 .bk-sheet{display:flex;overflow:hidden}.bk-sheet .bk-page{flex:none}
 .bk-page h1.ar{font-size:4em;line-height:1.45}.bk-page .bk-ch h2.ar{font-size:2.2em}.bk-by.ar{font-size:1.6em}
-.bk-kitab .bk-b{padding:0 calc(2.5*var(--u))}.bk-page.bk-kitab:not(.bk-is-cover):not(.bk-is-back){padding-top:calc(21*var(--u));padding-bottom:calc(20*var(--u))}.bk-kitab .bk-h{top:calc(11*var(--u))}.bk-kitab .bk-f{bottom:calc(10*var(--u))}
+.bk-kitab .bk-b{padding:0 calc(2.5*var(--u))}.bk-page.bk-kitab:not(.bk-is-cover):not(.bk-is-back){padding-top:calc(21*var(--u)*max(1,var(--bk-mg,1)));padding-bottom:calc(20*var(--u)*max(1,var(--bk-mg,1)))}.bk-kitab .bk-h{top:calc(11*var(--u))}.bk-kitab .bk-f{bottom:calc(10*var(--u))}
 .bk-moden.bk-is-cover,.bk-moden.bk-is-back{--gd:#5cc5cc}.bk-page.bk-is-blank::before{display:none}
 .bk-top .row{align-items:center}
+.bk-page.light .bk-o{font-weight:400!important}
+.bk-page.al-start .bk-pair p{text-align:start!important}.bk-page.al-center .bk-pair p{text-align:center!important}.bk-page.al-justify .bk-pair p{text-align:justify!important}
+.bk-page .bk-pair.al-start.al-start p{text-align:start!important}.bk-page .bk-pair.al-center.al-center p{text-align:center!important}.bk-page .bk-pair.al-justify.al-justify p{text-align:justify!important}
+.bk-view [data-key],.bk-view [data-head],.bk-view .bk-tt{cursor:pointer;border-radius:.3em}.bk-view [data-key]:focus-visible,.bk-view [data-head]:focus-visible,.bk-view .now{outline:.16em solid #e3892b;outline-offset:.2em}
+@media(hover:hover){.bk-view [data-key]:hover,.bk-view [data-head]:hover,.bk-view .bk-tt:hover{outline:.12em dashed #e3892b;outline-offset:.2em}}
+.bk-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem .8rem;border-bottom:1px solid var(--bd);background:var(--card)}.bk-bar p{flex:1 1 12rem;margin:0;font-size:.92rem;color:var(--mut)}.bk-view.big{gap:18px}
+.bk-tune{scroll-margin-top:6rem;border:1px solid var(--bd);border-radius:1rem;padding:.2rem .9rem}.bk-tune>summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-weight:700}.bk-tune>summary::before{content:"▸";margin-inline-end:.5rem}.bk-tune[open]>summary::before{content:"▾"}.bk-tune>.stack{padding-bottom:.9rem}
+.bk-sl{display:grid;grid-template-columns:1fr auto;gap:0 .6rem;font-weight:700;font-size:.95rem}.bk-sl output{color:var(--mut);font-variant-numeric:tabular-nums}.bk-sl input{grid-column:1/-1}
+dialog.wide{width:min(58rem,calc(100vw - 1.5rem))}.bk-ed{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.bk-ed>*{min-width:0;align-content:start}.bk-ed textarea{font:1.05rem/1.7 Literata,Naskh,serif;min-height:7rem}.bk-ed textarea[dir=rtl]{font:1.3rem/1.9 Naskh,serif}.bk-fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem}@media(max-width:700px){.bk-ed{grid-template-columns:1fr}}
 @media print{.bk-page,.bk-sheet{break-inside:avoid;break-after:page}.bk-sheet .bk-page{break-after:auto}#print>:last-child{break-after:auto}}
 </style>
 <script>'use strict';
@@ -512,7 +521,7 @@ SB.db = (() => {
         const book = rb.result;
         if (!book) return; // buku telah dipadam
         const rec = rt.result || { key, bookId: id, lang, items: {} };
-        for (const [i, v] of Object.entries(updates)) if (!(keepExisting && rec.items[i])) rec.items[i] = v;
+        for (const [i, v] of Object.entries(updates)) if (v === null) delete rec.items[i]; else if (!(keepExisting && rec.items[i])) rec.items[i] = v;
         s('trans').put(rec);
         const p = (book.progress = book.progress || {});
         (p[lang] = p[lang] || {})[c] = Object.keys(rec.items).filter((k) => k !== '-1').length;
@@ -1216,7 +1225,11 @@ SB.binder = ({ h, db, io }) => {
     if (cover && opt.theme !== 'jimat') { s('--deep', c.deep); s('--gd', c.light); s('--lt', c.light); if (opt.theme === 'ceria') s('--sky', `linear-gradient(160deg,${darker(hex(rgb(c.a).map((v) => v + (255 - v) * 0.3)), '#ffffff', 4.6)},${c.deep})`); } else s('--gd', c.gd);
   }
 
-  const DEFAULTS = { orig: 'text', place: 'below', color: 'auto', own: '#174a8c', paper: 'auto', size: 'a5', theme: 'klasik', layout: 'stack', text: 'm', fold: false, cover: true, toc: true, pics: true };
+  /* Jarak dan gaya: [nama, minimum, maksimum, langkah, unit]. 100% ialah ukuran asal reka bentuk. */
+  const TUNE = { so: ['Saiz teks asal', 60, 180, 5, '%'], st: ['Saiz terjemahan', 60, 180, 5, '%'], lh: ['Jarak antara baris', 75, 170, 5, '%'], pg: ['Jarak antara perenggan', 20, 400, 10, '%'], og: ['Jarak teks asal ke terjemahan', 0, 200, 10, '%'], mg: ['Jidar (tepi halaman)', 70, 170, 5, '%'] };
+  const TUNED = { so: 100, st: 100, lh: 100, pg: 100, og: 20, mg: 100, al: 'auto', bold: true, head: true, foot: true };
+  const ALIGN = { auto: 'Ikut reka bentuk', start: 'Rata tepi mula', center: 'Tengah', justify: 'Rata kiri dan kanan' };
+  const DEFAULTS = { ...TUNED, orig: 'text', place: 'below', color: 'auto', own: '#174a8c', paper: 'auto', size: 'a5', theme: 'klasik', layout: 'stack', text: 'm', fold: false, cover: true, toc: true, pics: true };
   const WORDS = { ms: ['Kandungan', 'Edisi dwibahasa'], id: ['Daftar Isi', 'Edisi dwibahasa'], en: ['Contents', 'Bilingual edition'], ar: ['المحتويات', 'طبعة ثنائية اللغة'], 'ms-Arab': ['کندوڠن', 'ايديسي دوبهاس'], 'zh-Hans': ['目录', '双语版'], 'zh-Hant': ['目錄', '雙語版'], ja: ['目次', '対訳版'], ko: ['차례', '이중 언어판'], fr: ['Table des matières', 'Édition bilingue'], de: ['Inhalt', 'Zweisprachige Ausgabe'], es: ['Índice', 'Edición bilingüe'], ta: ['பொருளடக்கம்', 'இருமொழிப் பதிப்பு'], ur: ['فہرست', 'دو لسانی ایڈیشن'], fa: ['فهرست', 'نسخه دوزبانه'] };
   const words = (lang) => WORDS[lang] || WORDS.en;
   const DIGITS = { ar: 0x660, 'ms-Arab': 0x660, fa: 0x6f0, ur: 0x6f0 };
@@ -1253,7 +1266,7 @@ SB.binder = ({ h, db, io }) => {
   async function gather(book, lang, opt, ctx = {}) {
     const shots = opt.orig !== 'text', typed = opt.orig !== 'page' && opt.layout !== 'trans', which = opt.chapter >= 0 ? [opt.chapter] : [...book.toc.keys()];
     const chs = await Promise.all(which.map((i) => db.chapter(book.id, i))); if (shots) await draw(book, chs, ctx);
-    const { a, gd } = palette(opt), d = { colors: [a, gd], id: book.id, title: opt.title || book.title, author: opt.author ?? book.author ?? '', maker: opt.maker || '', lang, srcLang: guess(book.srcLang, chs.flatMap((c) => c.paras).join(' ').slice(0, 4000)), bilingual: typed || shots, noShot: 0, hidden: 0, size: SIZES[opt.size], missing: 0, glossary: book.glossary || [], chapters: [] };
+    const { a, gd } = palette(opt), d = { colors: [a, gd], id: book.id, title: opt.title || book.title, author: opt.author ?? book.author ?? '', maker: opt.maker || '', lang, srcLang: guess(book.srcLang, chs.flatMap((c) => c.paras).join(' ').slice(0, 4000)), bilingual: typed || shots, noShot: 0, hidden: 0, hiddenText: [], size: SIZES[opt.size], missing: 0, glossary: book.glossary || [], chapters: [] };
     for (const [x, i] of which.entries()) {
       const ch = chs[x], tr = await db.trans(book.id, lang, i);
       const pics = async (k) => {
@@ -1265,13 +1278,15 @@ SB.binder = ({ h, db, io }) => {
         return out;
       };
       if (shots && !ch.pgs) d.noShot += ch.paras.filter((_, k) => !ch.scans?.includes(k)).length;
-      const c = { title: tr.items[-1]?.t || ch.title, orig: tr.items[-1]?.t && tr.items[-1].t !== ch.title ? ch.title : '', rows: [], end: [] };
+      const fmt = book.bind || {}, hd = fmt[`h|${lang}|${i}`] || {}, mode = typed ? (opt.layout === 'lines' ? 'l' : 'b') : 'p';
+      const c = { i, title: hd.t || tr.items[-1]?.t || ch.title, orig: hd.s ?? (tr.items[-1]?.t && tr.items[-1].t !== ch.title ? ch.title : ''), rows: [], end: [] };
+      const add = (k, n, r) => { const key = `${i}|${k}|${mode}${n}`, f = fmt[key]; if (f?.hide && (r.o || r.t)) { d.hiddenText.push(key); if (!r.figs.length) return; r = { ...r, o: '', t: '' }; } c.rows.push({ ...r, key, f }); };
       for (const [k, o] of ch.paras.entries()) {
         const it = tr.items[k], figs = await pics(k);
-        if (!it) { if (o) d.missing++; if (figs.length || (o && opt.orig !== 'page') || (o && !figs.length && !ch.pgs)) c.rows.push({ figs, o: '', t: opt.orig === 'page' && ch.pgs ? '' : o, ok: false }); continue; }
+        if (!it) { if (o) d.missing++; if (figs.length || (o && opt.orig !== 'page') || (o && !figs.length && !ch.pgs)) add(k, 0, { figs, o: '', t: opt.orig === 'page' && ch.pgs ? '' : o, ok: false }); continue; }
         if (!it.t && !o) { if (figs.length) c.rows.push({ figs, o: '', t: '', ok: true }); continue; }
         const list = typed && o && it.t ? blocks(o, it.t).flatMap((p) => (opt.layout === 'lines' ? pairUp(p.o, p.t, d.srcLang, lang) : [p])) : [{ o: typed ? o : '', t: it.t }];
-        list.forEach((p, n) => c.rows.push({ figs: n ? [] : figs, ...p, ok: true, more: n < list.length - 1 }));
+        list.forEach((p, n) => add(k, n, { figs: n ? [] : figs, ...p, ok: true, more: n < list.length - 1 }));
       }
       c.end = await pics(ch.paras.length); if (shots && !c.rows.length && !c.end.length) continue;
       d.chapters.push(c);
@@ -1296,6 +1311,7 @@ SB.binder = ({ h, db, io }) => {
       p.style.width = W + 'mm'; p.style.height = H + 'mm'; p.style.fontSize = TEXT[opt.text] * (opt.size === 'a6' ? 0.86 : 1) + 'pt';
       p.style.setProperty('--u', Math.min(W, H) / 148 + 'mm');
       tint(p, kind, opt, tone);
+      if (kind === 'text') { for (const k of ['so', 'st', 'lh', 'pg', 'mg']) if (opt[k] !== 100) p.style.setProperty('--bk-' + k, opt[k] / 100); if (opt.og !== TUNED.og) p.style.setProperty('--bk-og', opt.og / 100 + 'em'); if (opt.al !== 'auto') p.classList.add('al-' + opt.al); if (!opt.bold) p.classList.add('light'); }
       p.append((body = h('div', { class: 'bk-b' }))); host.replaceChildren(p); pages.push(p);
       return (page = p);
     }
@@ -1313,11 +1329,14 @@ SB.binder = ({ h, db, io }) => {
       return [p.textContent, tok.slice(lo).join('').trimStart()];
     }
     function pair(o, t, r, cont) {
-      return h('div', { class: `bk-pair${cols ? ' cols' : ''}${cont ? ' cont' : ''}${r.more ? ' more' : ''}${o ? '' : ' solo'}` }, o !== null && o !== '' && el('bk-o', SB.dirOf(d.srcLang, o), d.srcLang, o), t !== '' && el('bk-t', r.ok ? (rtl ? 'rtl' : 'ltr') : SB.dirOf(d.srcLang, t), r.ok ? d.lang : d.srcLang, t));
+      const f = r.f || {}, x = h('div', { tabindex: r.key && !cont ? 0 : null, 'data-key': r.key, class: `bk-pair${f.al ? ' al-' + f.al : ''}${cols ? ' cols' : ''}${cont ? ' cont' : ''}${r.more ? ' more' : ''}${o ? '' : ' solo'}` }, o !== null && o !== '' && el('bk-o', SB.dirOf(d.srcLang, o), d.srcLang, o), t !== '' && el('bk-t', r.ok ? (rtl ? 'rtl' : 'ltr') : SB.dirOf(d.srcLang, t), r.ok ? d.lang : d.srcLang, t));
+      if (f.sz) x.style.fontSize = f.sz + '%'; if (f.sp) x.style.marginBottom = f.sp + 'em';
+      return x;
     }
     function flow(r, next) {
       let { o, t } = r, cont = false;
       if (!o && !t) return;
+      if (r.f?.br && body.childElementCount) next();
       for (let guard = 0; guard < 400; guard++) {
         let box = pair(o, t, r, cont), used = body.childElementCount > 0; body.append(box);
         if (fits()) return;
@@ -1368,7 +1387,7 @@ SB.binder = ({ h, db, io }) => {
         if (!shots.length) { for (const r of set) { for (const f of r.figs) picture(f, next); flow(r, next); } continue; }
         for (const [n, f] of shots.entries()) { if (!n && pages.length % 2 === 0) next(); next(); picture(f, next); }
         if (some) {
-          next(); let k = 1; const plain = set.every((r, n) => !n || !r.figs.length) && figs.length === shots.length;
+          next(); let k = 1; const plain = set.every((r, n) => !n || (!r.figs.length && !r.f?.br)) && figs.length === shots.length;
           for (; plain && k > 0.75; k -= 0.06) { body.style.fontSize = `${k * 100}%`; body.replaceChildren(...set.filter((r) => r.o || r.t).map((r) => pair(r.o, r.t, r, false))); if (fits()) break; }
           if (!plain || k <= 0.75) { body.style.fontSize = ''; body.replaceChildren(); for (const [n, r] of set.entries()) { for (const f of n ? r.figs : figs.filter((q) => !q.page)) picture(f, next); flow(r, next); await breathe(0.5); } }
         }
@@ -1396,7 +1415,7 @@ SB.binder = ({ h, db, io }) => {
       for (const [ci, c] of d.chapters.entries()) {
         const next = () => { sheet('text'); page.dataset.chapter = ci; };
         next(); page.classList.add('first'); starts.push(pages.length);
-        const head = h('header', { class: 'bk-ch' }, d.chapters.length > 1 && h('span', { class: 'bk-n' }, num(ci + 1, d.lang)), h('h2', { dir: 'auto', class: ARAB.test(c.title) ? 'ar' : null }, c.title), d.bilingual && c.orig && h('p', { class: 'bk-sub' + (ARAB.test(c.orig) ? ' ar' : ''), dir: 'auto' }, c.orig), orn());
+        const head = h('header', { class: 'bk-ch', 'data-head': c.i, tabindex: 0 }, d.chapters.length > 1 && h('span', { class: 'bk-n' }, num(ci + 1, d.lang)), h('h2', { dir: 'auto', class: ARAB.test(c.title) ? 'ar' : null }, c.title), c.orig && h('p', { class: 'bk-sub' + (ARAB.test(c.orig) ? ' ar' : ''), dir: 'auto' }, c.orig), orn());
         body.append(head); shrink(head);
         if (facing) await spread([...c.rows, ...(c.end.length ? [{ figs: c.end, o: '', t: '' }] : [])], next);
         else for (const [i, r] of c.rows.entries()) { for (const f of r.figs) picture(f, next); flow(r, next); await breathe((ci + i / c.rows.length) / d.chapters.length); }
@@ -1411,8 +1430,8 @@ SB.binder = ({ h, db, io }) => {
       }
       text.forEach((p, i) => { // pengepala dan nombor halaman
         const c = d.chapters[p.dataset.chapter];
-        if (!p.classList.contains('first')) p.prepend(h('div', { class: 'bk-h', 'aria-hidden': 'true' }, h('span', { dir: 'auto' }, i % 2 ? d.title : c?.title || 'Glosari')));
-        p.append(h('div', { class: 'bk-f', 'aria-hidden': 'true' }, h('span', {}, num(i + 1, d.lang))));
+        if (opt.head && !p.classList.contains('first')) p.prepend(h('div', { class: 'bk-h', 'aria-hidden': 'true' }, h('span', { dir: 'auto' }, i % 2 ? d.title : c?.title || 'Glosari')));
+        if (opt.foot) p.append(h('div', { class: 'bk-f', 'aria-hidden': 'true' }, h('span', {}, num(i + 1, d.lang))));
       });
       pages.length = 0;
       if (opt.toc && d.chapters.length > 1) {
@@ -1454,7 +1473,7 @@ SB.binder = ({ h, db, io }) => {
     const old = document.title; document.title = name; window.print(); document.title = old;
   }
   const clear = () => { document.getElementById('print').replaceChildren(); if (rule) document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== rule); };
-  return { ORIG, PLACE, COLORS, PAPERS, palette, contrast, SIZES, THEMES, LAYOUTS, SHEET, DEFAULTS, gather, paginate, print, clear };
+  return { TUNE, TUNED, ALIGN, ORIG, PLACE, COLORS, PAPERS, palette, contrast, SIZES, THEMES, LAYOUTS, SHEET, DEFAULTS, gather, paginate, print, clear };
 };
 </script>
 <script>'use strict';
@@ -1482,7 +1501,7 @@ SB.binder = ({ h, db, io }) => {
     shelf: 'M4 4v16M9 4v16M4 20h16M13 5l5-1 2 15-5 1z', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
     back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', plus: 'M12 5v14M5 12h14', list: 'M4 6h16M4 12h16M4 18h10', spark: 'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z',
     down: 'M12 4v11M7 11l5 5 5-5M5 20h14', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', play: 'M7 5l12 7-12 7z', stop: 'M6 6h12v12H6z', edit: 'M4 20l1-4L16 5l3 3L8 19z',
-    redo: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', check: 'M5 12l5 5 9-10', print: 'M7 9V3h10v6M7 18H4v-8h16v8h-3M7 14h10v7H7z', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', text: 'M4 18L9 6l5 12M6 14h6M15 18l3-7 3 7M16 16h4',
+    undo: 'M4 11a8 8 0 1 1 2 6M4 5v6h6', redo: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', check: 'M5 12l5 5 9-10', print: 'M7 9V3h10v6M7 18H4v-8h16v8h-3M7 14h10v7H7z', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', text: 'M4 18L9 6l5 12M6 14h6M15 18l3-7 3 7M16 16h4',
     book: 'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14', cloud: 'M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z', swap: 'M4 9h15l-4-4M20 15H5l4 4', x: 'M6 6l12 12M18 6L6 18'
   };
   const ic = (n) => svg('svg', { class: 'i', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: ICON[n] }));
@@ -1500,9 +1519,9 @@ SB.binder = ({ h, db, io }) => {
   const fail = (e) => { if (e?.code === 'ABORT') return; if (!e?.friendly && !e?.code) console.error(e); toast(e?.name === 'QuotaExceededError' ? 'Storan peranti penuh. Padam beberapa buku dahulu.' : e?.message || 'Sesuatu tidak kena.', true); };
   const guard = (fn) => async (...a) => { try { return await fn(...a); } catch (e) { fail(e); } };
 
-  function dialog(title, body, buttons) {
+  function dialog(title, body, buttons, cls) {
     return new Promise((res) => {
-      const d = h('dialog', { 'aria-label': title });
+      const d = h('dialog', { 'aria-label': title, class: cls });
       const done = (v) => { d.close(); d.remove(); res(v); };
       d.append(h('div', { class: 'stack' }, h('h2', {}, title), body, h('div', { class: 'row' }, buttons.map(([t, v, cls]) => btn(t, async () => { const r = typeof v === 'function' ? await v() : v; if (r !== undefined) done(r); }, cls)))));
       d.addEventListener('cancel', () => done(null));
@@ -2014,15 +2033,17 @@ SB.binder = ({ h, db, io }) => {
     const o = { ...binder.DEFAULTS, ...prefs.bind, title: book.title, author: book.author || '', maker: prefs.maker || '', chapter: -1 };
     for (const [k, list] of [['size', binder.SIZES], ['theme', binder.THEMES], ['layout', binder.LAYOUTS], ['paper', binder.PAPERS], ['orig', binder.ORIG], ['place', binder.PLACE]]) if (!Object.hasOwn(list, o[k])) o[k] = binder.DEFAULTS[k];
     if (!['auto', 'custom'].includes(o.color) && !Object.hasOwn(binder.COLORS, o.color)) o.color = 'auto';
+    for (const [k, [, lo, hi]] of Object.entries(binder.TUNE)) if (!(o[k] >= lo && o[k] <= hi)) o[k] = binder.TUNED[k];
+    if (!Object.hasOwn(binder.ALIGN, o.al)) o.al = 'auto';
     const paged = book.scans > 0 || !['epub', 'txt'].includes(book.kind) && book.id !== SB.sample.id; if (!paged) o.orig = 'text';
     let lang = bestLang(book), made = null, ctl = null, timer = 0;
     const view = h('div', { class: 'bk-view' }), info = h('p', { class: 'bk-status', role: 'status' }), notes = h('div', { class: 'stack' });
     const name = () => `${io.fileName(o.title || book.title)} (${SB.langs[lang][0]})`;
-    const keep = () => { const { size, theme, layout, text, fold, cover: cv, toc, pics, color, own, paper, orig, place } = o; SB.savePrefs({ bind: { size, theme, layout, text, fold, cover: cv, toc, pics, color, own, paper, orig: paged ? orig : prefs.bind?.orig, place }, maker: o.maker }); };
-    const acts = [];
+    const keep = () => { const { size, theme, layout, text, fold, cover: cv, toc, pics, color, own, paper, orig, place } = o; SB.savePrefs({ bind: { size, theme, layout, text, fold, cover: cv, toc, pics, color, own, paper, orig: paged ? orig : prefs.bind?.orig, place, ...Object.fromEntries(Object.keys(binder.TUNED).map((k) => [k, o[k]])) }, maker: o.maker }); };
+    const acts = [], undos = []; let big = false, focusKey = '';
     const fit = () => { // skala halaman sebenar supaya muat pada skrin
       if (!made || !view.clientWidth) return;
-      const w = view.clientWidth - 24, two = w > 620, k = Math.min(two ? (w - 18) / 2 : w, 460) / (made.W * 96 / 25.4);
+      const w = view.clientWidth - 24, two = w > 620 && !big, k = Math.min(two ? (w - 18) / 2 : w, big ? 900 : 460) / (made.W * 96 / 25.4);
       view.classList.toggle('two', two); view.style.setProperty('--k', k); view.style.setProperty('--sw', made.W + 'mm'); view.style.setProperty('--sh', made.H + 'mm');
     };
     new ResizeObserver(fit).observe(view);
@@ -2034,14 +2055,17 @@ SB.binder = ({ h, db, io }) => {
         if (mine !== ctl) return;
         const next = await binder.paginate(d, o, { sig: mine.signal, progress: (r, n) => { info.textContent = `Menyusun halaman… ${Math.round(r * 100)}%`; if (!view.isConnected && n > 30) mine.abort(); } });
         if (mine !== ctl) return next.free();
+        const at = made ? view.scrollTop / view.scrollHeight : 0; // kekal di tempat yang sama selepas perubahan
         binder.clear(); made?.free(); made = next; made.data = d;
         view.dir = made.rtl ? 'rtl' : 'ltr';
         view.replaceChildren(h('div', { class: 'bk-slot gap', 'aria-hidden': 'true' }), ...made.pages.map((p) => h('div', { class: 'bk-slot' }, p)));
-        fit(); view.scrollTop = 0;
+        fit(); const top = view.scrollHeight * at, was = focusKey && view.querySelector(`[data-key="${focusKey}"],[data-head="${focusKey}"]`); focusKey = '';
+        view.scrollTop = top; if (was) { view.scrollTop += was.getBoundingClientRect().top - view.getBoundingClientRect().top - view.clientHeight / 3; was.classList.add('now'); setTimeout(() => was.classList.remove('now'), 1800); }
         const n = made.pages.length;
         info.textContent = o.fold ? `${n} halaman buku pada ${n / 4} helai kertas ${binder.SHEET[o.size]}` : `${n} halaman, saiz ${binder.SIZES[o.size][0]}`;
         notes.replaceChildren(...[
           d.missing && h('p', { class: 'note' }, `${d.missing} perenggan belum diterjemah ke ${SB.langs[lang][0]}. Hanya teks asalnya akan dicetak.`),
+          d.hiddenText.length > 0 && h('div', { class: 'note stack' }, h('p', {}, `${d.hiddenText.length} perenggan disembunyikan daripada buku ini.`), btn('Tunjukkan semula', guard(async () => { const old = { ...book.bind }, now = { ...old }; for (const k of d.hiddenText) { now[k] = { ...now[k] }; delete now[k].hide; } await style(now, old); build(); }), 'plain', 'redo')),
           d.noShot > 0 && h('div', { class: 'note stack' }, h('p', {}, 'Buku ini ditambah sebelum fungsi gambar halaman wujud. Pilih fail PDF asalnya sekali sahaja; terjemahan anda dikekalkan.'), btn('Pilih fail PDF asal', () => { const i = h('input', { type: 'file', accept: '.pdf,application/pdf', onchange: () => attach(i.files[0]) }); i.click(); }, 'pri', 'plus')),
           d.hidden > 0 && h('p', { class: 'hint' }, `${d.hidden} gambar halaman lama tidak disertakan. Pilih “Gambar halaman lama” atau “Kedua-duanya” untuk memasukkannya.`),
           o.fold && h('p', { class: 'note' }, `Cetak pada kertas ${binder.SHEET[o.size]}, dua muka, pilihan “Flip on short edge”. Kemudian lipat di tengah dan kokot.`),
@@ -2055,7 +2079,8 @@ SB.binder = ({ h, db, io }) => {
       ctl?.abort(); view.classList.add('busy');
       try {
         const m = await io.fromFile(file, { progress: (n, all) => { info.textContent = `Membaca halaman ${n} daripada ${all}…`; } }), old = await Promise.all(book.toc.map((_, i) => db.chapter(id, i)));
-        const same = m.pdf && m.chapters.length === old.length && m.chapters.every((c, i) => c.paras.length === old[i].paras.length && c.paras.every((t, k) => c.scans?.includes(k) || t === old[i].paras[k]));
+        const typed = m.chapters.flatMap((c, i) => c.paras.map((t, k) => (c.scans?.includes(k) ? null : t === old[i]?.paras[k]))).filter((x) => x !== null); // perenggan yang disunting boleh berbeza
+        const same = m.pdf && m.chapters.length === old.length && m.chapters.every((c, i) => c.paras.length === old[i].paras.length) && typed.filter(Boolean).length >= typed.length * 0.5;
         if (!same) toast('Fail ini tidak sama dengan buku di rak anda. Pilih fail PDF yang sama seperti semasa buku ditambah.', true);
         else if (await keepPdf(id, m.chapters, m.pdf)) { Object.assign(book, { pdf: true, kind: 'pdf' }); toast('Fail PDF asal disambungkan.'); } else toast('Storan peranti tidak mencukupi untuk menyimpan fail PDF ini.', true);
       } finally { build(); }
@@ -2067,6 +2092,51 @@ SB.binder = ({ h, db, io }) => {
     const field = (label, k, ph) => h('label', { class: 'f' }, label, h('input', { value: o[k], maxlength: 200, placeholder: ph, dir: 'auto', oninput: (e) => set(k, e.target.value, 700) }));
     const themes = h('div', { class: 'bk-themes', role: 'radiogroup', 'aria-label': 'Reka bentuk' }, Object.entries(binder.THEMES).map(([k, t]) => h('label', { class: 'bk-sw bk-' + k }, h('input', { type: 'radio', name: 'bk-theme', value: k, checked: o.theme === k, onchange: () => set('theme', k) }), h('span', { class: 'bk-mini', 'aria-hidden': 'true' }, h('i'), h('b'), h('u'), h('b'), h('u')), h('span', {}, t))));
     const dot = (k, name, c1, c2, extra) => { const i = h('i', { 'aria-hidden': 'true' }); i.style.setProperty('--c1', c1); i.style.setProperty('--c2', c2); return h('label', { class: 'bk-dot' }, h('input', { type: 'radio', name: 'bk-color', value: k, checked: o.color === k, onchange: () => set('color', k) }), extra || i, name); };
+    /* ── Sunting di dalam pratonton ── */
+    const undoB = btn('Buat asal', guard(async () => { const f = undos.pop(); undoB.disabled = !undos.length; if (f) { await f(); await build(); toast('Perubahan terakhir dibatalkan.'); } }), 'plain', 'undo'); undoB.disabled = true;
+    const did = (f) => { undos.push(f); undoB.disabled = false; };
+    const style = async (now, old, quiet) => { const put = async (v) => { book.bind = v; await db.patchBook(id, { bind: v }); }; await put(now); if (!quiet) did(() => put(old)); return () => put(old); };
+    const editText = guard(async (key, onT) => {
+      const [i, k] = key.split('|'), c = Number(i), n = Number(k), row = made.data.chapters.flatMap((x) => x.rows).find((r) => r.key === key); if (!row) return;
+      const [ch, tr] = await Promise.all([db.chapter(id, c), db.trans(id, lang, c)]), o0 = ch.paras[n] || '', it = tr.items[n], t0 = it?.t || '', f = book.bind?.[key] || {}, to = lang;
+      const area = (label, v, code) => h('textarea', { rows: Math.min(12, Math.max(4, Math.ceil(Math.max(o0.length, t0.length) / 45) + 1)), dir: SB.dirOf(code, v), 'aria-label': label, maxlength: 20000, value: v }), a = area('Teks asal', o0, made.data.srcLang), b = area('Terjemahan', t0, lang);
+      const count = (s, re) => s.split(re).filter((x) => x.trim()).length, tell = h('p', { class: 'hint', role: 'status' });
+      const check = () => { const x = [a, b].map((q) => [count(q.value, /\n\s*\n+/), count(q.value, /\n+/)]), same = x[0][0] > 1 && x[0][0] === x[1][0] || x[0][1] === x[1][1]; tell.textContent = x[0][1] < 2 && x[1][1] < 2 ? '' : `Teks asal ${x[0][1]} baris, terjemahan ${x[1][1]} baris. ` + (same ? 'Bilangannya sepadan, jadi terjemahan diletakkan di bawah setiap bahagian asalnya.' : 'Bilangannya tidak sama, jadi teks asal dan terjemahan dicetak dalam satu blok. Tekan Enter untuk memecahkan, atau padam baris untuk mencantumkan.'); };
+      a.oninput = b.oninput = check; check();
+      const al = select('Penjajaran perenggan ini', [['', 'Ikut tetapan buku'], ...list(binder.ALIGN).slice(1)], f.al || ''), sz = select('Saiz perenggan ini', [['', 'Biasa'], ...[70, 80, 90, 110, 125, 150, 180].map((x) => [x, x + '%'])], f.sz || ''), sp = select('Jarak tambahan selepasnya', [['', 'Tiada'], [0.5, 'Sedikit'], [1, 'Satu baris'], [2, 'Dua baris'], [4, 'Empat baris']], f.sp || '');
+      const br = h('input', { type: 'checkbox', checked: !!f.br }), hide = h('input', { type: 'checkbox', checked: !!f.hide });
+      const box = h('div', { class: 'stack' }, h('div', { class: 'bk-ed' }, h('label', { class: 'f' }, 'Teks asal', a), h('label', { class: 'f' }, `Terjemahan (${SB.langs[lang][0]})`, b)), tell,
+        h('div', { class: 'bk-fm' }, h('label', { class: 'f' }, 'Penjajaran', al), h('label', { class: 'f' }, 'Saiz tulisan', sz), h('label', { class: 'f' }, 'Jarak selepas', sp)), h('label', { class: 'c' }, br, 'Mulakan di halaman baharu'), h('label', { class: 'c' }, hide, 'Sembunyikan daripada buku ini'));
+      setTimeout(() => { const q = onT || !o0 ? b : a, w = (q === b ? (row.ok ? row.t : '') : row.o) || '', at = Math.max(0, q.value.indexOf(w)); q.focus(); q.setSelectionRange(at, at); q.scrollTop = Math.max(0, (q.scrollHeight * at) / Math.max(1, q.value.length) - 40); });
+      if (!(await dialog('Sunting perenggan', box, [['Batal', null, 'plain'], ['Simpan', () => (t0 && !b.value.trim() ? (toast('Terjemahan tidak boleh kosong. Gunakan “Sembunyikan” untuk membuangnya daripada buku.', true), b.focus(), undefined) : true), 'pri']], 'wide'))) return;
+      const o1 = a.value.trim(), t1 = b.value.trim(), back = [], nf = {}, now = { ...book.bind };
+      if (al.value) nf.al = al.value; if (sz.value) nf.sz = Number(sz.value); if (sp.value) nf.sp = Number(sp.value); if (br.checked) nf.br = true; if (hide.checked) nf.hide = true;
+      if (Object.keys(nf).length) now[key] = nf; else delete now[key];
+      if (JSON.stringify(nf) !== JSON.stringify(f)) back.push(await style(now, book.bind, true));
+      if (o1 !== o0) { const blank = !!ch.blank?.includes(n); await db.setPara(id, c, n, o1, false); back.push(() => db.setPara(id, c, n, o0, blank)); }
+      if (t1 !== t0) { await db.mergeTrans(id, to, c, { [n]: { t: t1, e: true } }); back.push(() => db.mergeTrans(id, to, c, { [n]: it || null })); if (prefs.autosync && api.ready()) pushChapter(book, to, c, [n]).catch(fail); }
+      if (!back.length) return;
+      did(async () => { for (const u of back) await u(); }); focusKey = key; await build(); toast('Perubahan disimpan.');
+    });
+    const editHead = guard(async (c) => {
+      const x = made.data.chapters.find((y) => y.i === c), t = h('input', { maxlength: 200, dir: 'auto', value: x.title }), s = h('input', { maxlength: 200, dir: 'auto', value: x.orig });
+      if (!(await dialog('Sunting tajuk bab', h('div', { class: 'stack' }, h('label', { class: 'f' }, 'Tajuk bab', t), h('label', { class: 'f' }, 'Tajuk kecil di bawahnya', s, h('small', {}, 'Kosongkan jika tidak diperlukan.'))), [['Batal', null, 'plain'], ['Simpan', () => (t.value.trim() ? true : (t.focus(), undefined)), 'pri']]))) return;
+      await style({ ...book.bind, [`h|${lang}|${c}`]: { t: t.value.trim(), s: s.value.trim() } }, book.bind); focusKey = String(c); await build(); toast('Tajuk bab disimpan.');
+    });
+    const tap = (e) => {
+      if (e.type === 'keydown' && e.key !== 'Enter') return;
+      if (view.classList.contains('busy') || !made || String(getSelection())) return;
+      const x = e.target.closest('[data-key],[data-head],.bk-tt'); if (!x) return;
+      if (x.dataset.key) editText(x.dataset.key, !!e.target.closest('.bk-t')); else if (x.dataset.head) editHead(Number(x.dataset.head)); else { const q = titleF.querySelector('input'); q.scrollIntoView({ block: 'center' }); q.focus(); }
+    };
+    view.addEventListener('click', tap); view.addEventListener('keydown', tap);
+    const zoomB = btn('Besarkan', () => { big = !big; const at = view.scrollTop / view.scrollHeight; view.classList.toggle('big', big); zoomB.replaceChildren(ic('search'), big ? 'Kecilkan' : 'Besarkan'); fit(); view.scrollTop = at * view.scrollHeight; }, 'plain', 'search');
+    const bar = h('div', { class: 'bk-bar' }, h('p', {}, 'Tekan mana-mana perenggan atau tajuk untuk menyuntingnya.'), btn('Jarak dan gaya', () => { const x = view.closest('.bk-studio').querySelector('.bk-tune'); x.open = true; x.scrollIntoView({ block: 'start' }); x.querySelector('summary').focus({ preventScroll: true }); }, 'plain', 'gear'), undoB, zoomB);
+    const titleF = field('Tajuk pada kulit', 'title');
+    const sliders = h('div', { class: 'stack' }), tune = () => sliders.replaceChildren(...Object.entries(binder.TUNE).map(([k, [t, lo, hi, step, unit]]) => { const out = h('output', {}, o[k] + unit); return h('label', { class: 'bk-sl' }, t, out, h('input', { type: 'range', min: lo, max: hi, step, value: o[k], 'aria-label': t, oninput: (e) => { out.textContent = e.target.value + unit; set(k, Number(e.target.value), 250); } })); }),
+      pick('Penjajaran teks', 'al', list(binder.ALIGN)), h('div', { class: 'bk-ticks' }, tick('Tebalkan teks asal', 'bold'), tick('Tajuk di atas setiap halaman', 'head'), tick('Nombor halaman', 'foot')),
+      btn('Kembalikan jarak dan gaya asal', () => { Object.assign(o, binder.TUNED); keep(); tune(); build(); }, 'plain', 'redo'));
+    tune();
     const placeF = pick('Kedudukan gambar', 'place', list(binder.PLACE)), layoutF = pick('Susunan teks', 'layout', list(binder.LAYOUTS)), picsF = tick('Gambar dalam buku', 'pics');
     const show = () => { placeF.hidden = o.orig === 'text'; layoutF.hidden = o.orig === 'page'; }; show();
     const origs = h('div', { class: 'bk-origs', role: 'radiogroup', 'aria-label': 'Bahan daripada buku asal' }, Object.entries(binder.ORIG).map(([k, [t, s]]) => h('label', { class: 'bk-or' }, h('input', { type: 'radio', name: 'bk-orig', value: k, checked: o.orig === k, onchange: () => { set('orig', k); show(); } }), h('span', { class: 'bk-ic', 'aria-hidden': 'true' }, k !== 'text' && h('i'), k !== 'page' && h('b'), h('u'), h('u')), h('span', {}, h('strong', {}, t), h('small', {}, s)))));
@@ -2081,10 +2151,11 @@ SB.binder = ({ h, db, io }) => {
       h('h3', {}, 'Warna'), colors, pick('Warna kertas', 'paper', list(binder.PAPERS)),
       h('div', { class: 'two' }, pick('Saiz buku', 'size', list(binder.SIZES)), pick('Saiz tulisan', 'text', [['s', 'Kecil'], ['m', 'Sederhana'], ['l', 'Besar'], ['xl', 'Sangat besar']])),
       h('div', { class: 'two' }, h('label', { class: 'f' }, 'Bahasa terjemahan', select('Bahasa terjemahan', langs.map((l) => [l, SB.langLabel(l)]), lang, (v) => { lang = v; build(); })), h('label', { class: 'f' }, 'Bahagian', select('Bahagian', [[-1, 'Semua bab'], ...book.toc.map((t, i) => [i, `${i + 1}. ${t.title.slice(0, 50)}`])], -1, (v) => set('chapter', Number(v))))),
-      field('Tajuk pada kulit', 'title'), field('Penulis asal', 'author'), field('Penterjemah atau penyusun', 'maker', 'Pilihan'),
+      h('details', { class: 'bk-tune', open: true }, h('summary', {}, 'Jarak dan gaya tulisan'), sliders),
+      titleF, field('Penulis asal', 'author'), field('Penterjemah atau penyusun', 'maker', 'Pilihan'),
       h('div', { class: 'bk-ticks' }, tick('Kulit depan dan belakang', 'cover'), tick('Halaman kandungan', 'toc'), book.pics > 0 && picsF, tick('Buku lipat (kokot di tengah)', 'fold')),
       notes, h('div', { class: 'stack' }, h('h3', {}, 'Simpan sebagai fail'), h('div', { class: 'row' }, out('EPUB', 'epub', io.toEpub), out('Word', 'docx', io.toDocx), out('Laman web', 'html', io.toHtml))));
-    const root = h('div', { class: 'bk-studio' }, h('div', { class: 'row bk-top' }, btn('Kembali membaca', () => go('#baca/' + id), 'plain', 'back'), h('div', { class: 'row' }, info, go2)), panel, h('section', { class: 'bk-stage', 'aria-label': 'Pratonton buku' }, view));
+    const root = h('div', { class: 'bk-studio' }, h('div', { class: 'row bk-top' }, btn('Kembali membaca', () => go('#baca/' + id), 'plain', 'back'), h('div', { class: 'row' }, info, go2)), panel, h('section', { class: 'bk-stage', 'aria-label': 'Pratonton buku' }, bar, view));
     return { el: root, after: build, leave: () => { ctl?.abort(); clearTimeout(timer); made?.free(); made = null; binder.clear(); } };
   }
   const saveNotes = guard(async () => {
