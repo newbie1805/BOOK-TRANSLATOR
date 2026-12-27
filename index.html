@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06mXMUlB6+0ie9HUHnqGuzDitL9yzBgN0/v/XFxZsGM=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-E2cqAnEGJUCjNKQ9dw+/gDDgB4g1q39bJOOhYfukcAQ=' 'sha256-3GxuAGABtzbAU3Lra1t2g0Nq157Q1Bcs1X7Qg3OS098=' 'sha256-8TI8C0HJL1dEshkrAD4n/waAzOY/r9QgfQqAPbeqOMk=' 'sha256-852Vb2kjBGSCAb+4fL2lqOTwQxMl46WK33x0CE7vyps=' 'sha256-AYdEYAlqFZgZfirZqeHU3Ns+DsV+0seH5kV5vHOJCRA=' 'sha256-tiSBk6lieFAUv+2mhpRfHOPqHIsSJjoHsDgbDbwxb0U=' 'sha256-1mLI7PIcIi+h2tsuNv7H+rkKM16PxDbuO2Dps7WcbUA=' 'sha256-ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I='; style-src 'sha256-d24bFKoj4cKSfECBGl2qeyoMd7ahlis6NJwelAELS0k='; font-src data:; img-src 'self' blob: data: https://www.gutenberg.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://gutendex.com; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; trusted-types sbt; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06mXMUlB6+0ie9HUHnqGuzDitL9yzBgN0/v/XFxZsGM=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-E2cqAnEGJUCjNKQ9dw+/gDDgB4g1q39bJOOhYfukcAQ=' 'sha256-3GxuAGABtzbAU3Lra1t2g0Nq157Q1Bcs1X7Qg3OS098=' 'sha256-/DD4CWRIXwJlyoSxzsKd8cbZxjfmHn2nj6AmZ0vIuiE=' 'sha256-852Vb2kjBGSCAb+4fL2lqOTwQxMl46WK33x0CE7vyps=' 'sha256-AYdEYAlqFZgZfirZqeHU3Ns+DsV+0seH5kV5vHOJCRA=' 'sha256-tiSBk6lieFAUv+2mhpRfHOPqHIsSJjoHsDgbDbwxb0U=' 'sha256-uJWzVs2lybxaMef+fQirFigLPsWTMR7PwlQ1g66bbus=' 'sha256-oiexP8/MdI3Ag8ZE+fp6IGoQxwG1v459cR00/DRqxB0=' 'sha256-ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I='; style-src 'sha256-PqvMrLRetRim0UxjjhkBFnhD0VTSoBj1edu5wXnd+sc='; font-src data:; img-src 'self' blob: data: https://www.gutenberg.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://gutendex.com; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; trusted-types sbt; require-trusted-types-for 'script'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Baca buku dalam bahasa anda. Import EPUB, terjemah dengan AI, dan baca dwibahasa.">
@@ -160,7 +160,7 @@ dialog::backdrop{background:rgba(8,18,40,.66)}dialog .stack>.row:last-child{just
 }
 @media(max-width:480px){.gl{grid-template-columns:1fr 1fr}.gl button{grid-column:2;justify-self:end}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{body{background:#fff;color:#000}body>:not(#print){display:none!important}#print{display:block;font:12pt/1.6 Literata,Georgia,Naskh,serif}#print h1{font-size:26pt;margin:30vh 0 1rem;text-align:center}#print .by{text-align:center}#print h2{break-before:page;font-size:18pt;margin-bottom:1rem}#print p{margin:0 0 .7em;orphans:3;widows:3;white-space:pre-line}#print .o{color:#555;margin-bottom:.15em;font-size:.92em;break-after:avoid}@page{margin:2cm}}
+@media print{html,body{background:#fff!important;min-height:0}body>:not(#print){display:none!important}#print{display:block}}
 
 /* ───────── Adegan 3D (CSS sahaja, tiada pustaka luar) ───────── */
 :root{--sky-soft:#dcf0f7;--plum-soft:#ede3fa;--sky:#12607a;--plum:#5b3a91;--gold:#7a5200}
@@ -246,11 +246,64 @@ div.cover:hover .b3{transform:rotateY(12deg) translateY(-6px)}
 .zoom{display:block;width:100%;height:auto}dialog:has(.zoom){width:min(70rem,calc(100vw - 1rem))}
 .pair.scan{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start;margin-bottom:2rem}.scan>*{min-width:0}.scan details{font:.95rem/1.6 var(--ui);color:var(--m);margin-top:.6rem}.scan summary{cursor:pointer;min-height:2.5rem;display:flex;align-items:center;font-weight:700}.scan .src{white-space:pre-line}.acts2{margin-top:.7rem}
 .v-stack .pair.scan,.v-trans .pair.scan,.v-orig .pair.scan{grid-template-columns:1fr;gap:.8rem}.v-trans .pair.scan.no .tr{display:block}.v-trans .scan details{display:none}
-#print img{display:block;max-width:100%;max-height:22cm;margin:0 auto .8em;break-inside:avoid}
 @media(max-width:599px){.pair.scan,.v-side .pair.scan{grid-template-columns:1fr;gap:.8rem}}
 .secs{font-weight:400;color:var(--m);font-variant-numeric:tabular-nums}
 #job.bad{border-color:var(--bad,#c0392b);flex-wrap:wrap}#job.bad p{margin:.2rem 0 0;font-size:.95rem}#job.bad{flex-direction:column;align-items:stretch;gap:.7rem}#job.bad>.row{display:flex;flex-wrap:wrap;gap:.6rem}#job.bad .row button{white-space:nowrap}#job .secs{font-size:.9rem}
 .checks{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.5rem}.checks li{display:flex;gap:.6rem;align-items:flex-start}.checks svg{flex:none;width:1.3rem;height:1.3rem;margin-top:.1rem}.checks .ok svg{color:#1d8a55}.checks .no svg{color:#c0392b}
+
+/* ── Studio bina buku ── */
+.bk-studio{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1.2rem;align-items:start}.bk-top{grid-column:1/-1;align-items:center;justify-content:space-between}.bk-status{color:var(--mut);font-weight:700}
+.bk-stage{position:sticky;top:5.5rem;background:color-mix(in srgb,var(--soft) 70%,var(--bg));border:1px solid var(--bd);border-radius:1.2rem;overflow:hidden}
+.bk-view{height:calc(100dvh - 8rem);overflow:auto;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:18px 0;transition:opacity .2s}.bk-view.busy{opacity:.45}
+.bk-slot{width:calc(var(--sw)*var(--k));height:calc(var(--sh)*var(--k));overflow:hidden;content-visibility:auto;contain-intrinsic-size:calc(var(--sw)*var(--k)) calc(var(--sh)*var(--k));box-shadow:0 6px 20px rgba(8,24,56,.22);flex:none}.bk-slot.gap{display:none}.bk-view.two .bk-slot.gap{display:block;box-shadow:none}
+.bk-slot>.bk-page{transform:scale(var(--k));transform-origin:0 0}[dir=rtl]>.bk-slot>.bk-page{transform-origin:100% 0}
+.bk-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:.6rem}.bk-sw{display:grid;gap:.35rem;justify-items:center;text-align:center;font-size:.85rem;line-height:1.2;cursor:pointer;padding:.5rem .3rem;border-radius:.8rem;border:2px solid transparent}.bk-sw:has(:checked){border-color:var(--pri);background:var(--soft)}.bk-sw:has(:focus-visible){outline:3px solid var(--sun)}.bk-sw input{position:absolute;opacity:0;pointer-events:none}
+.bk-mini{width:3.4rem;height:4.7rem;background:var(--paper);border-radius:.2rem;box-shadow:0 2px 8px rgba(8,24,56,.25);padding:.45rem .4rem;display:grid;align-content:start;gap:.28rem;border:var(--frame,1px solid #dbe3ee)}.bk-mini>*{display:block;height:.28rem;border-radius:1px}.bk-mini i{height:.55rem;background:var(--a);width:70%;margin:0 auto .2rem}.bk-mini b{background:var(--oc);width:90%}.bk-mini u{background:var(--gd);width:75%;margin-inline-start:.4rem}
+.bk-colors{display:flex;flex-wrap:wrap;gap:.5rem}.bk-dot{position:relative;display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.3rem .8rem .3rem .4rem;border:2px solid var(--bd);border-radius:2rem;cursor:pointer;font-size:.9rem}.bk-dot:has(:checked){border-color:var(--pri);background:var(--soft);font-weight:700}.bk-dot:has(:focus-visible){outline:3px solid var(--sun)}.bk-dot input[type=radio]{position:absolute;opacity:0;pointer-events:none}.bk-dot i{width:1.7rem;height:1.7rem;border-radius:50%;background:var(--c1);border:3px solid var(--c2)}.bk-dot input[type=color]{width:2rem;height:2rem;min-height:0;padding:0;border:0;background:none;cursor:pointer}
+.bk-ticks{display:grid;gap:.5rem}.bk-panel .row{flex-wrap:wrap}
+@media(max-width:900px){.bk-studio{grid-template-columns:minmax(0,1fr)}.bk-stage{position:static;order:1}.bk-panel{order:2}.bk-view{height:62dvh}}
+
+/* ── Halaman buku (sama pada skrin dan cetakan) ── */
+.bk-klasik{--a:#174a8c;--gd:#d29a2e;--oc:#174a8c;--tc:#1b1f27;--paper:#fff;--deep:#0f2a57}
+.bk-kitab{--a:#5a3a12;--gd:#b98a2f;--oc:#1b1208;--tc:#3a2a16;--paper:#fffbf1;--deep:#3b2508;--frame:2px double #b98a2f}
+.bk-moden{--a:#0e6b73;--gd:#0e6b73;--oc:#10242b;--tc:#41535a;--paper:#fff;--deep:#10242b}
+.bk-ceria{--a:#c4224b;--gd:#e3892b;--oc:#7a1f8a;--tc:#23304a;--paper:#fff;--deep:#2a6fb8}
+.bk-jimat{--a:#000;--gd:#777;--oc:#000;--tc:#222;--paper:#fff;--deep:#fff}
+.bk-measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:0;height:0;overflow:hidden;contain:strict}
+.bk-page{position:relative;overflow:hidden;background:var(--paper);color:var(--tc);font-family:Literata,Naskh,Georgia,"Noto Serif",serif;line-height:1.5;text-rendering:geometricPrecision;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact;box-sizing:border-box;padding:calc(16*var(--u)) calc(13*var(--u)) calc(16*var(--u)) calc(13*var(--u));--out:calc(13*var(--u));--in:calc(18*var(--u))}
+.bk-page.recto{padding-left:calc(15.5*var(--u));padding-right:calc(10.5*var(--u))}.bk-page.verso{padding-left:calc(10.5*var(--u));padding-right:calc(15.5*var(--u))}
+.bk-page *{box-sizing:border-box}.bk-b{height:100%;position:relative}
+.bk-page p,.bk-page h1,.bk-page h2,.bk-page figure{margin:0}
+.bk-page .ar{font-family:Naskh,Literata,serif;font-size:1.32em;line-height:1.85}.bk-page .cjk{line-height:1.75;font-family:Literata,"Noto Serif CJK SC","Songti SC","Yu Mincho",serif}
+.bk-page h1.ar,.bk-page h2.ar{font-family:Naskh,serif;line-height:1.5}
+.bk-pair{padding-bottom:.85em}.bk-pair.more{padding-bottom:.45em}.bk-o{color:var(--oc);font-weight:600;white-space:pre-line}.bk-t{white-space:pre-line;text-align:start;hyphens:auto}.bk-o+.bk-t{margin-top:.22em}
+.bk-pair:not(.cols):not(.solo) .bk-t,.bk-pair.cont.solo .bk-t{padding-inline-start:.9em;border-inline-start:.13em solid var(--gd)}
+.bk-pair.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.4em}.bk-pair.cols .bk-t{margin:0;padding-inline-start:.9em;border-inline-start:.08em solid var(--gd)}
+.bk-pair.cols.solo{grid-template-columns:1fr}
+.bk-fig{display:flex;justify-content:center;padding:.4em 0 1em}.bk-fig img{display:block;border-radius:.2em}
+.bk-orn{display:flex;align-items:center;justify-content:center;gap:.7em;margin:.9em auto;width:60%}.bk-orn i{flex:1;height:.09em;background:var(--gd)}.bk-orn b{width:.62em;height:.62em;background:var(--gd);transform:rotate(45deg)}
+.bk-ch{text-align:center;padding:2.2em 0 .8em;color:var(--a)}.bk-ch h2{font:700 1.85em/1.2 Literata,Naskh,serif}.bk-n{display:inline-grid;place-items:center;min-width:2.3em;height:2.3em;border:.12em solid var(--gd);border-radius:50%;font-weight:700;margin-bottom:.7em}.bk-sub{color:color-mix(in srgb,var(--gd) 62%,#000);margin-top:.35em!important}
+.bk-h,.bk-f{position:absolute;left:calc(13*var(--u));right:calc(13*var(--u));font:.78em/1.3 Atkinson,Naskh,sans-serif;color:var(--a)}.bk-h{top:calc(7*var(--u));text-align:center}.bk-h span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk-f{bottom:calc(6.5*var(--u));text-align:center;font-weight:700;font-size:.9em}
+.bk-li{display:flex;align-items:baseline;gap:.5em;padding:.32em 0}.bk-li i{flex:1;border-bottom:.1em dotted var(--gd);min-width:1.5em}.bk-li b{color:var(--a)}
+.bk-gl{display:grid;grid-template-columns:1fr 1.4fr;gap:1em;padding:.4em 0;border-bottom:.06em solid color-mix(in srgb,var(--gd) 45%,transparent)}.bk-gl b{color:var(--oc)}
+.bk-info{position:absolute;inset:auto 0 0;font-size:.88em;display:grid;gap:.45em}.bk-info .fine{margin-top:1em;font-size:.88em;color:#666}
+.bk-is-cover,.bk-is-back{background:linear-gradient(155deg,color-mix(in srgb,var(--deep) 82%,#fff 8%),var(--deep));color:#fff}.bk-cv{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.5em}.bk-is-cover::before,.bk-is-back::before{content:"";position:absolute;inset:calc(6*var(--u));border:calc(.9*var(--u)) double var(--gd);border-radius:calc(1.5*var(--u))}.bk-is-cover::after{content:"";position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));top:calc(13*var(--u));height:calc(7*var(--u));background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDk2IDI0Ij48cGF0aCBkPSJNMTIgMmwxMCAxMC0xMCAxMEwyIDEyeiIgZmlsbD0iI2UzYWM0NSIvPjxwYXRoIGQ9Ik0xMiA3bDUgNS01IDUtNS01eiIgZmlsbD0iI2M0MjI0YiIvPjxwYXRoIGQ9Ik0zNiAybDEwIDEwLTEwIDEwLTEwLTEweiIgZmlsbD0iIzM4YjJjOSIvPjxwYXRoIGQ9Ik0zNiA3bDUgNS01IDUtNS01eiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02MCAybDEwIDEwLTEwIDEwLTEwLTEweiIgZmlsbD0iIzRmOGZlMCIvPjxwYXRoIGQ9Ik02MCA3bDUgNS01IDUtNS01eiIgZmlsbD0iI2YzY2Q3YyIvPjxwYXRoIGQ9Ik04NCAybDEwIDEwLTEwIDEwLTEwLTEweiIgZmlsbD0iIzliNmJkNiIvPjxwYXRoIGQ9Ik04NCA3bDUgNS01IDUtNS01eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPgo=) center/auto 100% repeat-x}
+.bk-tt{max-width:100%}.bk-page h1{font:800 3.1em/1.15 Literata,Naskh,serif;color:#fff;text-wrap:balance}.bk-kicker{letter-spacing:.06em;color:var(--lt,#f3cd7c);font-weight:600}.bk-by{font-size:1.3em}.bk-langs{color:var(--lt,#f3cd7c);font-weight:600}.bk-maker{margin-top:1.4em!important}
+/* Kitab */
+.bk-kitab:not(.bk-is-cover):not(.bk-is-back)::before{content:"";position:absolute;inset:calc(5*var(--u));border:calc(.35*var(--u)) solid var(--gd);outline:calc(.18*var(--u)) solid var(--gd);outline-offset:calc(-1.5*var(--u))}.bk-kitab .bk-h{top:calc(9*var(--u))}.bk-kitab .bk-f{bottom:calc(8.5*var(--u))}.bk-kitab{padding-top:calc(18*var(--u));padding-bottom:calc(18*var(--u))}
+.bk-kitab .bk-pair:not(.cols) .bk-o{text-align:center;font-size:1.12em}.bk-kitab .bk-pair:not(.cols) .bk-o.ar{font-size:1.5em}.bk-kitab .bk-pair:not(.cols) .bk-t{border:0;padding:0 1em;text-align:center}.bk-kitab .bk-pair:not(.cols):not(.more)::after{content:"";display:block;width:.4em;height:.4em;margin:.8em auto 0;background:var(--gd);transform:rotate(45deg)}
+/* Moden */
+.bk-moden{font-family:Atkinson,Naskh,system-ui,sans-serif}.bk-moden .bk-ch{text-align:start}.bk-moden .bk-ch h2,.bk-moden h1{font-family:Bricolage,Naskh,sans-serif}.bk-moden .bk-ch h2{font-size:2.1em}.bk-moden .bk-n{border:0;height:auto;font:800 3.4em/1 Bricolage,sans-serif;color:color-mix(in srgb,var(--a) 28%,#fff);margin:0;min-width:0;display:block;text-align:start}.bk-moden .bk-ch .bk-orn{width:22%;margin-inline:0}.bk-moden .bk-ch .bk-orn b{display:none}.bk-moden .bk-o{font-weight:700}
+/* Ceria */
+.bk-ceria{font-family:Atkinson,Naskh,system-ui,sans-serif;line-height:1.6}.bk-ceria .bk-ch h2,.bk-ceria h1{font-family:Bricolage,Naskh,sans-serif}.bk-ceria .bk-n{background:#ffd84d;border-color:#ffd84d;color:#23304a}.bk-ceria .bk-pair{background:#e9f4ff;border-radius:.9em;padding:.7em .9em;margin-bottom:.8em}.bk-ceria .bk-pair:nth-child(3n+1){background:#fff1d9}.bk-ceria .bk-pair:nth-child(3n){background:#e8f9ea}.bk-ceria .bk-pair:not(.cols) .bk-t{border:0;padding:0}.bk-ceria .bk-o+.bk-t{margin-top:.35em}.bk-ceria.bk-is-cover,.bk-ceria.bk-is-back{background:var(--sky,linear-gradient(160deg,#2a6fb8,#7a3fa8 60%,#c4224b));--gd:#ffd84d}
+/* Jimat dakwat */
+.bk-jimat .bk-orn b{background:var(--a)}.bk-jimat.bk-is-cover,.bk-jimat.bk-is-back{background:var(--paper);color:#000}.bk-jimat h1,.bk-jimat .bk-kicker,.bk-jimat .bk-langs{color:var(--a)}.bk-jimat.bk-is-cover::after{display:none}
+.bk-sheet{display:flex;overflow:hidden}.bk-sheet .bk-page{flex:none}
+.bk-page h1.ar{font-size:4em;line-height:1.45}.bk-page .bk-ch h2.ar{font-size:2.2em}.bk-by.ar{font-size:1.6em}
+.bk-kitab .bk-b{padding:0 calc(2.5*var(--u))}.bk-page.bk-kitab:not(.bk-is-cover):not(.bk-is-back){padding-top:calc(21*var(--u));padding-bottom:calc(20*var(--u))}.bk-kitab .bk-h{top:calc(11*var(--u))}.bk-kitab .bk-f{bottom:calc(10*var(--u))}
+.bk-moden.bk-is-cover,.bk-moden.bk-is-back{--gd:#5cc5cc}.bk-page.bk-is-blank::before{display:none}
+.bk-top .row{align-items:center}
+@media print{.bk-page,.bk-sheet{break-inside:avoid;break-after:page}.bk-sheet .bk-page{break-after:auto}#print>:last-child{break-after:auto}}
 </style>
 <script>'use strict';
 /* Dimuatkan dahulu: perlindungan clickjacking, Trusted Types dan tema. */
@@ -738,34 +791,37 @@ SB.io = (() => {
     const br = (s) => esc(s).replace(/\n/g, '<br/>');
     z.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
     z.file('META-INF/container.xml', '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="O/c.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
-    z.file('O/s.css', 'body{line-height:1.6;margin:1em}p{margin:0 0 .8em}.o{color:#666;font-size:.9em;margin-bottom:.2em}h1{line-height:1.25}.f{text-align:center}img{max-width:100%;height:auto}');
+    z.file('O/s.css', `body{line-height:1.6;margin:1em}p{margin:0 0 .8em}.o{color:${d.colors[0]};font-weight:600;margin-bottom:.25em;page-break-after:avoid}.o+.t{margin-bottom:1.3em;padding-inline-start:.8em;border-inline-start:2px solid ${d.colors[1]}}h1{line-height:1.25;color:${d.colors[0]};border-bottom:2px solid ${d.colors[1]};padding-bottom:.4em;margin-bottom:1.2em}.tp{text-align:center;padding-top:25%}.tp h1{font-size:2em}.f{text-align:center}img{max-width:100%;height:auto}`);
     const pics = d.chapters.flatMap((c) => [...c.rows.flatMap((r) => r.figs), ...c.end]), pname = (p) => `i${pics.indexOf(p)}.${p.blob.type === 'image/png' ? 'png' : 'jpg'}`, fig = (list) => list.map((p) => `<p class="f"><img src="${pname(p)}" alt=""/></p>`).join('');
     pics.forEach((p) => z.file('O/' + pname(p), p.blob, { compression: 'STORE' }));
-    d.chapters.forEach((c, i) => z.file(`O/c${i}.xhtml`, page(c.title, `<h1>${esc(c.title)}</h1>` + c.rows.map((r) => fig(r.figs) + (d.bilingual && r.o ? `<p class="o"${srcL} dir="${SB.dir(d.srcLang)}">${br(r.o)}</p>` : '') + (r.t ? `<p>${br(r.t)}</p>` : '')).join('\n') + fig(c.end))));
+    d.chapters.forEach((c, i) => z.file(`O/c${i}.xhtml`, page(c.title, `<h1>${esc(c.title)}</h1>` + c.rows.map((r) => fig(r.figs) + (d.bilingual && r.o ? `<p class="o"${srcL} dir="${SB.dir(d.srcLang)}">${br(r.o)}</p>` : '') + (r.t ? `<p class="t">${br(r.t)}</p>` : '')).join('\n') + fig(c.end))));
+    z.file('O/t.xhtml', page(d.title, `<div class="tp"><h1 dir="auto">${esc(d.title)}</h1><p dir="auto">${esc(d.author || '')}</p><p dir="auto">${esc(d.maker || '')}</p></div>`));
     z.file('O/nav.xhtml', page(d.title, `<nav epub:type="toc"><ol>${d.chapters.map((c, i) => `<li><a href="c${i}.xhtml">${esc(c.title)}</a></li>`).join('')}</ol></nav>`));
-    z.file('O/c.opf', `<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:sbt:${esc(d.id)}-${d.lang}</dc:identifier><dc:title>${esc(d.title)}</dc:title>${d.author ? `<dc:creator>${esc(d.author)}</dc:creator>` : ''}<dc:language>${d.lang}</dc:language><meta property="dcterms:modified">${new Date().toISOString().slice(0, 19)}Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="css" href="s.css" media-type="text/css"/>${pics.map((p, i) => `<item id="i${i}" href="${pname(p)}" media-type="${p.blob.type}"/>`).join('')}${d.chapters.map((_, i) => `<item id="c${i}" href="c${i}.xhtml" media-type="application/xhtml+xml"/>`).join('')}</manifest><spine page-progression-direction="${dir}">${d.chapters.map((_, i) => `<itemref idref="c${i}"/>`).join('')}</spine></package>`);
+    z.file('O/c.opf', `<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:sbt:${esc(d.id)}-${d.lang}</dc:identifier><dc:title>${esc(d.title)}</dc:title>${d.author ? `<dc:creator>${esc(d.author)}</dc:creator>` : ''}<dc:language>${d.lang}</dc:language><meta property="dcterms:modified">${new Date().toISOString().slice(0, 19)}Z</meta></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="t" href="t.xhtml" media-type="application/xhtml+xml"/><item id="css" href="s.css" media-type="text/css"/>${pics.map((p, i) => `<item id="i${i}" href="${pname(p)}" media-type="${p.blob.type}"/>`).join('')}${d.chapters.map((_, i) => `<item id="c${i}" href="c${i}.xhtml" media-type="application/xhtml+xml"/>`).join('')}</manifest><spine page-progression-direction="${dir}"><itemref idref="t"/>${d.chapters.map((_, i) => `<itemref idref="c${i}"/>`).join('')}</spine></package>`);
     return z.generateAsync({ type: 'blob', mimeType: 'application/epub+zip', compression: 'DEFLATE' });
   }
 
   const ext = (p) => (p.blob.type === 'image/png' ? 'png' : 'jpg');
   function toDocx(d) {
+    const [ca, cg] = d.colors.map((x) => x.slice(1).toUpperCase());
     const z = new JSZip(), W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-    const para = (text, rtl, style, orig) => `<w:p><w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ''}${rtl ? '<w:bidi/>' : ''}</w:pPr>` +
-      clean(text).split('\n').map((l, i) => `<w:r><w:rPr>${orig ? '<w:color w:val="666666"/>' : ''}${rtl ? '<w:rtl/>' : ''}</w:rPr>${i ? '<w:br/>' : ''}<w:t xml:space="preserve">${esc(l)}</w:t></w:r>`).join('') + '</w:p>';
-    const rtl = SB.isRtl(d.lang), so = SB.isRtl(d.srcLang), pics = [];
+    const para = (text, rtl, style, orig) => `<w:p><w:pPr>${style ? `<w:pStyle w:val="${style}"/>` : ''}${orig ? '<w:keepNext/>' : ''}${rtl ? '<w:bidi/>' : ''}${orig ? '<w:spacing w:after="40"/>' : ''}</w:pPr>` +
+      clean(text).split('\n').map((l, i) => `<w:r><w:rPr>${orig ? `<w:b/><w:bCs/><w:color w:val="${ca}"/>` : ''}${rtl ? '<w:rtl/>' : ''}</w:rPr>${i ? '<w:br/>' : ''}<w:t xml:space="preserve">${esc(l)}</w:t></w:r>`).join('') + '</w:p>';
+    const rtl = SB.isRtl(d.lang), so = SB.isRtl(d.srcLang), pics = [], mm = d.size ? [d.size[1], d.size[2]] : [210, 297], tw = (x) => Math.round(x * 56.693);
     const fig = (list) => list.map((p) => { // 1 px = 9525 EMU; muat dalam 15 x 20 cm
-      const k = Math.min(5400000 / p.w, 7200000 / p.h, 9525), cx = Math.round(p.w * k), cy = Math.round(p.h * k), n = pics.push(p);
+      const k = Math.min((mm[0] - 36) * 36000 / p.w, (mm[1] - 60) * 36000 / p.h, 9525), cx = Math.round(p.w * k), cy = Math.round(p.h * k), n = pics.push(p);
       return `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Gambar ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="Gambar ${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="p${n}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
     }).join('');
-    const body = para(d.title, rtl, 'Title') + (d.author ? para(d.author, rtl) : '') +
+    const body = para(d.title, rtl, 'Title') + (d.author ? para(d.author, SB.isRtl(d.srcLang), 'By') : '') + (d.maker ? para(d.maker, rtl, 'By') : '') +
       d.chapters.map((c) => para(c.title, rtl, 'Heading1') + c.rows.map((r) => fig(r.figs) + (d.bilingual && r.o ? para(r.o, so, '', true) : '') + (r.t ? para(r.t, rtl) : '')).join('') + fig(c.end)).join('');
-    const st = (id, name, size, extra) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr>${extra}</w:pPr><w:rPr><w:b/><w:bCs/><w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr></w:style>`;
-    z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+    const st = (id, name, size, extra, col) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr>${extra}</w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="${col}"/><w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr></w:style>`;
+    z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
     z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
-    z.file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + pics.map((p, i) => `<Relationship Id="p${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/p${i + 1}.${ext(p)}"/>`).join('') + '</Relationships>');
+    z.file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>' + pics.map((p, i) => `<Relationship Id="p${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/p${i + 1}.${ext(p)}"/>`).join('') + '</Relationships>');
     pics.forEach((p, i) => z.file(`word/media/p${i + 1}.${ext(p)}`, p.blob, { compression: 'STORE' }));
-    z.file('word/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Times New Roman"/><w:sz w:val="23"/><w:szCs w:val="26"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="320" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${st('Title', 'Title', 52, '<w:spacing w:after="120"/>')}${st('Heading1', 'heading 1', 34, '<w:keepNext/><w:pageBreakBefore/><w:spacing w:after="240"/><w:outlineLvl w:val="0"/>')}</w:styles>`);
-    z.file('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+    z.file('word/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Times New Roman"/><w:sz w:val="23"/><w:szCs w:val="26"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="320" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${st('Title', 'Title', 56, '<w:spacing w:before="3000" w:after="240"/><w:jc w:val="center"/>', ca)}${st('By', 'Penulis', 26, '<w:jc w:val="center"/>', '555555')}${st('Heading1', 'heading 1', 34, `<w:keepNext/><w:pageBreakBefore/><w:spacing w:after="240"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="${cg}"/></w:pBdr><w:outlineLvl w:val="0"/>`, ca)}</w:styles>`);
+    z.file('word/footer1.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${W}><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`);
+    z.file('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="r2" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><w:pgSz w:w="${tw(mm[0])}" w:h="${tw(mm[1])}"/><w:pgMar w:top="1130" w:right="1020" w:bottom="1130" w:left="1020" w:header="560" w:footer="560" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>`);
     return z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
   }
 
@@ -774,7 +830,7 @@ SB.io = (() => {
     const src = new Map(); for (const c of d.chapters) for (const p of [...c.rows.flatMap((r) => r.figs), ...c.end]) if (!src.has(p)) src.set(p, await dataUrl(p.blob));
     const fig = (l) => l.map((p) => `<p><img src="${src.get(p)}" alt=""></p>`).join('');
     const br = (s) => esc(s).replace(/\n/g, '<br>');
-    return new Blob([`<!DOCTYPE html><html lang="${d.lang}" dir="${SB.isRtl(d.lang) ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width"><title>${esc(d.title)}</title><style>body{font:18px/1.7 Georgia,serif;max-width:760px;margin:auto;padding:24px;color:#1b2a26}.o{color:#5a6b65;margin-bottom:.2em}h2{margin-top:2.5em}img{max-width:100%;height:auto}</style></head><body><h1>${esc(d.title)}</h1><p>${esc(d.author || '')}</p>${d.chapters.map((c) => `<h2>${esc(c.title)}</h2>` + c.rows.map((r) => fig(r.figs) + (d.bilingual && r.o ? `<p class="o" dir="${SB.dir(d.srcLang)}">${br(r.o)}</p>` : '') + (r.t ? `<p>${br(r.t)}</p>` : '')).join('') + fig(c.end)).join('')}</body></html>`], { type: 'text/html;charset=utf-8' });
+    return new Blob([`<!DOCTYPE html><html lang="${d.lang}" dir="${SB.isRtl(d.lang) ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width"><title>${esc(d.title)}</title><style>body{font:18px/1.7 Georgia,serif;max-width:760px;margin:auto;padding:24px;color:#1b2a26}.o{color:${d.colors[0]};font-weight:600;margin:0 0 .25em}.o+.t{margin:0 0 1.4em;padding-inline-start:.9em;border-inline-start:3px solid ${d.colors[1]}}h1,h2{color:${d.colors[0]}}h1{text-align:center;margin:3em 0 1em}h1+p{text-align:center}h2{margin-top:2.5em;border-bottom:2px solid ${d.colors[1]};padding-bottom:.3em}@media print{h2{break-before:page}.o{break-after:avoid}}img{max-width:100%;height:auto}</style></head><body><h1>${esc(d.title)}</h1><p>${esc(d.author || '')}</p>${d.chapters.map((c) => `<h2>${esc(c.title)}</h2>` + c.rows.map((r) => fig(r.figs) + (d.bilingual && r.o ? `<p class="o" dir="${SB.dir(d.srcLang)}">${br(r.o)}</p>` : '') + (r.t ? `<p class="t">${br(r.t)}</p>` : '')).join('') + fig(c.end)).join('')}</body></html>`], { type: 'text/html;charset=utf-8' });
   }
 
   /* Buku daripada versi lama aplikasi (IndexedDB "ai_book_translator_db"). Dibaca sahaja, tidak dipadam. */
@@ -1106,6 +1162,229 @@ SB.engine = (() => {
 })();
 </script>
 <script>'use strict';
+/* Bina buku: susun teks asal dan terjemahan menjadi halaman sebenar (kulit, kandungan, bab) untuk dicetak atau disimpan. */
+SB.binder = ({ h, db, io }) => {
+  const SIZES = { a4: ['A4', 210, 297], a5: ['A5 (buku biasa)', 148, 210], b5: ['B5 (buku teks)', 176, 250], a6: ['A6 (poket)', 105, 148], sq: ['Segi empat sama', 210, 210], letter: ['Letter', 215.9, 279.4] };
+  const THEMES = { klasik: 'Klasik biru emas', kitab: 'Kitab berbingkai', moden: 'Moden', ceria: 'Ceria kanak-kanak', jimat: 'Jimat dakwat' };
+  const LAYOUTS = { stack: 'Asal di atas, terjemahan di bawah', lines: 'Ayat demi ayat', cols: 'Sebelah-menyebelah', trans: 'Terjemahan sahaja' };
+  const TEXT = { s: 9.5, m: 11, l: 13, xl: 16 };
+  const SHEET = { a4: 'A3', a5: 'A4', b5: 'B4', a6: 'A5', sq: '42 x 21 cm', letter: 'Tabloid (11 x 17 inci)' };
+  /* Warna: [nama, warna utama, aksen pada kertas, aksen pada kulit]. 'auto' mengekalkan warna asal reka bentuk. */
+  const COLORS = { biru: ['Biru', '#174a8c', '#d29a2e', '#f3cd7c'], zamrud: ['Hijau zamrud', '#0b6b45', '#c79a2c', '#f3d78a'], marun: ['Merah marun', '#8c1d33', '#c98f2f', '#f6d08a'], ungu: ['Ungu', '#5b2f91', '#b98ad0', '#e6ccf5'], coklat: ['Coklat', '#6b4215', '#b98a2f', '#f0cf93'], teal: ['Hijau kebiruan', '#0e6b73', '#3fa7ae', '#9fe3e6'], jambu: ['Merah jambu', '#b0295f', '#e58bb0', '#ffd0e2'], hitam: ['Hitam', '#1c1c1f', '#8a8a8f', '#e3c57a'] };
+  const PAPERS = { auto: ['Ikut reka bentuk'], putih: ['Putih', '#ffffff'], krim: ['Krim', '#fffaf0'], kuning: ['Kuning lembut', '#fff6d6'] };
+  const OWN = { klasik: ['#174a8c', '#e3ac45'], kitab: ['#5a3a12', '#b98a2f'], moden: ['#0e6b73', '#0e6b73'], ceria: ['#c4224b', '#e3892b'], jimat: ['#000000', '#777777'] };
+  const rgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  const lum = (x) => rgb(x).map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const darker = (x, on, min) => { while (contrast(x, on) < min) x = hex(rgb(x).map((v) => v * 0.93)); return x; }; // gelapkan sehingga mudah dibaca
+  function palette(opt) {
+    const c = opt.color === 'custom' && /^#[0-9a-f]{6}$/i.test(opt.own) ? ['', opt.own.toLowerCase(), '#c9952c', '#f6d58c'] : COLORS[opt.color], paper = PAPERS[opt.paper]?.[1];
+    const [a, gd] = c ? [darker(c[1], '#fff6d6', 5.5), c[2]] : OWN[opt.theme];
+    return { a, gd, paper, chosen: !!c, deep: c && darker(c[1], '#ffffff', 9), light: c?.[3] };
+  }
+  function tint(p, kind, opt, c) {
+    const s = (k, v) => p.style.setProperty(k, v), cover = kind === 'cover' || kind === 'back';
+    if (c.paper && (!cover || opt.theme === 'jimat')) s('--paper', c.paper);
+    if (!c.chosen) return;
+    s('--a', c.a); s('--oc', opt.theme === 'kitab' ? darker(c.a, '#ffffff', 12) : c.a);
+    if (cover && opt.theme !== 'jimat') { s('--deep', c.deep); s('--gd', c.light); s('--lt', c.light); if (opt.theme === 'ceria') s('--sky', `linear-gradient(160deg,${darker(hex(rgb(c.a).map((v) => v + (255 - v) * 0.3)), '#ffffff', 4.6)},${c.deep})`); } else s('--gd', c.gd);
+  }
+
+  const DEFAULTS = { color: 'auto', own: '#174a8c', paper: 'auto', size: 'a5', theme: 'klasik', layout: 'stack', text: 'm', fold: false, cover: true, toc: true, pics: true };
+  const WORDS = { ms: ['Kandungan', 'Edisi dwibahasa'], id: ['Daftar Isi', 'Edisi dwibahasa'], en: ['Contents', 'Bilingual edition'], ar: ['المحتويات', 'طبعة ثنائية اللغة'], 'ms-Arab': ['کندوڠن', 'ايديسي دوبهاس'], 'zh-Hans': ['目录', '双语版'], 'zh-Hant': ['目錄', '雙語版'], ja: ['目次', '対訳版'], ko: ['차례', '이중 언어판'], fr: ['Table des matières', 'Édition bilingue'], de: ['Inhalt', 'Zweisprachige Ausgabe'], es: ['Índice', 'Edición bilingüe'], ta: ['பொருளடக்கம்', 'இருமொழிப் பதிப்பு'], ur: ['فہرست', 'دو لسانی ایڈیشن'], fa: ['فهرست', 'نسخه دوزبانه'] };
+  const words = (lang) => WORDS[lang] || WORDS.en;
+  const DIGITS = { ar: 0x660, 'ms-Arab': 0x660, fa: 0x6f0, ur: 0x6f0 };
+  const num = (n, lang) => (DIGITS[lang] ? String(n).replace(/\d/g, (d) => String.fromCharCode(DIGITS[lang] + Number(d))) : String(n));
+  const ARAB = /[\u0600-\u06ff\u0750-\u077f]/, TIGHT = /[\u3040-\u30ff\u3400-\u9fff\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]/;
+
+  /* Pecahkan kepada ayat. Pasangan hanya dibuat jika bilangan ayat asal dan terjemahan sama; jika tidak, perenggan kekal utuh. */
+  function sentences(text, lang) {
+    const seg = Intl.Segmenter && new Intl.Segmenter(lang === 'auto' ? undefined : lang, { granularity: 'sentence' });
+    return text.split('\n').flatMap((l) => (seg ? [...seg.segment(l)].map((x) => x.segment) : l.split(/(?<=[.!?؟。！？])\s*/))).map((x) => x.trim()).filter(Boolean);
+  }
+  function pairUp(o, t, src, lang) {
+    const a = sentences(o, src), b = sentences(t, lang);
+    return a.length > 1 && a.length === b.length ? a.map((x, i) => ({ o: x, t: b[i] })) : [{ o, t }];
+  }
+
+  /* Kumpul isi buku dalam bentuk yang sama untuk cetakan, EPUB, Word dan laman web */
+  async function gather(book, lang, opt) {
+    const { a, gd } = palette(opt), d = { colors: [a, gd], id: book.id, title: opt.title || book.title, author: opt.author ?? book.author ?? '', maker: opt.maker || '', lang, srcLang: book.srcLang, bilingual: opt.layout !== 'trans', size: SIZES[opt.size], missing: 0, glossary: book.glossary || [], chapters: [] };
+    for (const i of opt.chapter >= 0 ? [opt.chapter] : book.toc.keys()) {
+      const [ch, tr] = await Promise.all([db.chapter(book.id, i), db.trans(book.id, lang, i)]);
+      const pics = async (k) => (opt.pics ? (await Promise.all((ch.figs?.[k] || []).map((f) => db.image(book.id, f[0])))).filter(Boolean) : []);
+      const c = { title: tr.items[-1]?.t || ch.title, orig: tr.items[-1]?.t && tr.items[-1].t !== ch.title ? ch.title : '', rows: [], end: [] };
+      for (const [k, o] of ch.paras.entries()) {
+        const it = tr.items[k], figs = await pics(k);
+        if (!it) { if (o) d.missing++; c.rows.push({ figs, o: '', t: o, ok: false }); continue; }
+        if (!it.t && !o) { if (figs.length) c.rows.push({ figs, o: '', t: '', ok: true }); continue; }
+        const list = opt.layout === 'lines' && o && it.t ? pairUp(o, it.t, book.srcLang, lang) : [{ o: d.bilingual ? o : '', t: it.t }];
+        list.forEach((p, n) => c.rows.push({ figs: n ? [] : figs, ...p, ok: true, more: n < list.length - 1 }));
+      }
+      c.end = await pics(ch.paras.length);
+      d.chapters.push(c);
+    }
+    return d;
+  }
+
+  /* ── Susun atur halaman ── */
+  async function paginate(d, opt, { sig, progress = () => {} } = {}) {
+    const [, W, H] = SIZES[opt.size], rtl = SB.isRtl(d.lang), pages = [], urls = [], tone = palette(opt);
+    const host = h('div', { class: 'bk-measure', 'aria-hidden': 'true' }); document.body.append(host);
+    const all = d.title + d.chapters.slice(0, 3).map((c) => c.title + c.rows.slice(0, 20).map((r) => r.o + r.t).join('')).join('');
+    await Promise.all(['400 16px Literata', '700 16px Literata', '400 16px Atkinson', '700 16px Bricolage', '400 16px Naskh', '700 16px Naskh'].map((f) => document.fonts.load(f, all.slice(0, 3000) || 'a').catch(() => {})));
+    const stop = () => { if (sig?.aborted) throw Object.assign(new Error(''), { code: 'ABORT' }); };
+    let page, body, last = performance.now();
+    const breathe = async (r) => { if (performance.now() - last > 60) { progress(r, pages.length); await new Promise((x) => setTimeout(x)); last = performance.now(); } stop(); };
+    const el = (cls, dir, lang, text) => h('p', { class: cls + (ARAB.test(text) ? ' ar' : '') + (TIGHT.test(text) ? ' cjk' : ''), dir, lang: lang === 'auto' ? null : lang }, text);
+
+    function sheet(kind) {
+      const p = h('section', { class: `bk-page bk-${opt.theme} bk-is-${kind}`, dir: rtl ? 'rtl' : 'ltr' });
+      p.style.width = W + 'mm'; p.style.height = H + 'mm'; p.style.fontSize = TEXT[opt.text] * (opt.size === 'a6' ? 0.86 : 1) + 'pt';
+      p.style.setProperty('--u', Math.min(W, H) / 148 + 'mm');
+      tint(p, kind, opt, tone);
+      p.append((body = h('div', { class: 'bk-b' }))); host.replaceChildren(p); pages.push(p);
+      return (page = p);
+    }
+    const limit = () => body.getBoundingClientRect().bottom, fits = () => { const l = body.lastElementChild; return !l || l.getBoundingClientRect().bottom <= limit() + 0.5; };
+    const lineH = () => parseFloat(getComputedStyle(body).lineHeight) || 20;
+
+    function split(p, text) { // bahagian terpanjang yang muat, dan bakinya
+      const cut = (g) => (Intl.Segmenter ? [...new Intl.Segmenter(undefined, { granularity: g }).segment(text)].map((x) => x.segment) : [...text]);
+      let tok = TIGHT.test(text) ? cut('word') : text.match(/\S+\s*|\s+/g) || [];
+      if (tok.length < 2) tok = cut('grapheme');
+      let lo = 0, hi = tok.length;
+      while (lo < hi) { const m = (lo + hi + 1) >> 1; p.textContent = tok.slice(0, m).join('').trimEnd(); if (fits()) lo = m; else hi = m - 1; }
+      p.textContent = tok.slice(0, lo).join('').trimEnd();
+      if (lo && lo < tok.length) p.classList.add('part');
+      return [p.textContent, tok.slice(lo).join('').trimStart()];
+    }
+    function pair(o, t, r, cont) {
+      return h('div', { class: `bk-pair${opt.layout === 'cols' ? ' cols' : ''}${cont ? ' cont' : ''}${r.more ? ' more' : ''}${o ? '' : ' solo'}` }, o !== null && o !== '' && el('bk-o', SB.dir(d.srcLang), d.srcLang, o), t !== '' && el('bk-t', r.ok ? (rtl ? 'rtl' : 'ltr') : SB.dir(d.srcLang), r.ok ? d.lang : d.srcLang, t));
+    }
+    function flow(r, next) {
+      let { o, t } = r, cont = false;
+      if (!o && !t) return;
+      for (let guard = 0; guard < 400; guard++) {
+        let box = pair(o, t, r, cont), used = body.childElementCount > 0; body.append(box);
+        if (fits()) return;
+        const tall = box.offsetHeight, prev = box.previousElementSibling, free = limit() - (prev ? prev.getBoundingClientRect().bottom : body.getBoundingClientRect().top);
+        box.remove();
+        if (used && (free < lineH() * 6 || tall < body.clientHeight * 0.3)) { next(); continue; } // pasangan pendek kekal bersama
+        if (opt.layout === 'cols' && o && t) {
+          body.append((box = pair(o, t, r, cont))); const [a, b] = box.children;
+          b.textContent = ''; const [o1, o2] = split(a, o); a.textContent = ''; const [t1, t2] = split(b, t);
+          if (!o1 && !t1) { box.remove(); if (used) { next(); continue; } body.append(pair(o, t, r, cont)); return; }
+          a.textContent = o1; o = o2; t = t2;
+        } else {
+          body.append((box = pair(o, '', r, cont)));
+          if (o && !fits()) {
+            const [a, b] = split(box.firstElementChild, o);
+            if (!a) { box.remove(); if (used) { next(); continue; } body.append(pair(o, t, r, cont)); return; }
+            o = b;
+          } else {
+            const x = pair('', t, r, cont).firstElementChild; box.append(x); const [a, b] = split(x, t);
+            if (!a || x.offsetHeight < lineH() * 1.8) {
+              if (used) { box.remove(); next(); continue; }
+              if (!o) { x.textContent = t; return; }
+              x.remove();
+            } else t = b;
+            o = '';
+          }
+        }
+        if (!o && !t) return;
+        cont = true; next();
+      }
+    }
+    function picture(p, next) {
+      const u = URL.createObjectURL(p.blob), im = h('img', { src: u, alt: '', loading: 'lazy' }), f = h('figure', { class: 'bk-fig' }, im); urls.push(u);
+      const cs = getComputedStyle(body), wide = body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), k = Math.min(wide / p.w, (body.clientHeight * 0.72) / p.h, 1.3);
+      im.style.width = Math.floor(p.w * k) + 'px'; im.style.height = Math.floor(p.h * k) + 'px';
+      const used = body.childElementCount > 0; body.append(f);
+      if (used && !fits()) { f.remove(); next(); body.append(f); }
+    }
+    const shrink = (x, min = 0.45) => { let k = 1; while (!fits() && k > min) { k -= 0.06; x.style.fontSize = `${k * 100}%`; } };
+    const orn = () => h('div', { class: 'bk-orn', 'aria-hidden': 'true' }, h('i'), h('b'), h('i'));
+
+    try {
+      const lname = (l) => (l === 'auto' ? '' : SB.langs[l]?.[0] || ''), langs = d.bilingual ? [lname(d.srcLang), lname(d.lang)].filter(Boolean).join(' – ') : lname(d.lang);
+      const front = [], back = [];
+      if (opt.cover) {
+        const p = sheet('cover'), t = h('h1', { dir: 'auto', class: ARAB.test(d.title) ? 'ar' : null }, d.title);
+        const inner = h('div', { class: 'bk-cv' }, d.bilingual && h('p', { class: 'bk-kicker' }, words(d.lang)[1]), orn(), h('div', { class: 'bk-tt' }, t), d.author && h('p', { class: 'bk-by', dir: 'auto' }, d.author), orn(), h('p', { class: 'bk-langs' }, langs), d.maker && h('p', { class: 'bk-maker', dir: 'auto' }, d.maker));
+        body.append(inner);
+        let k = 1; while (k > 0.35 && (inner.scrollHeight > body.clientHeight + 1 || inner.scrollWidth > body.clientWidth + 1)) { k -= 0.05; t.style.fontSize = `${3.1 * k}em`; }
+        front.push(p);
+        const q = sheet('info'), today = new Date().getFullYear();
+        body.append(h('div', { class: 'bk-info' }, h('p', { dir: 'auto' }, h('b', {}, d.title)), d.author && h('p', { dir: 'auto' }, d.author), h('p', {}, langs), d.maker && h('p', { dir: 'auto' }, d.maker), h('p', {}, String(today)), h('p', { class: 'fine', lang: 'ms', dir: 'ltr' }, 'Terjemahan dibantu AI. Semak dengan teks asal sebelum diterbitkan, dan pastikan anda mempunyai kebenaran untuk mengedarkan buku ini.')));
+        front.push(q);
+      }
+      pages.length = 0;
+      const starts = [];
+      for (const [ci, c] of d.chapters.entries()) {
+        const next = () => { sheet('text'); page.dataset.chapter = ci; };
+        next(); page.classList.add('first'); starts.push(pages.length);
+        const head = h('header', { class: 'bk-ch' }, d.chapters.length > 1 && h('span', { class: 'bk-n' }, num(ci + 1, d.lang)), h('h2', { dir: 'auto', class: ARAB.test(c.title) ? 'ar' : null }, c.title), d.bilingual && c.orig && h('p', { class: 'bk-sub' + (ARAB.test(c.orig) ? ' ar' : ''), dir: 'auto' }, c.orig), orn());
+        body.append(head); shrink(head);
+        for (const [i, r] of c.rows.entries()) { for (const f of r.figs) picture(f, next); flow(r, next); await breathe((ci + i / c.rows.length) / d.chapters.length); }
+        for (const f of c.end) picture(f, next);
+      }
+      const text = [...pages];
+      if (d.glossary.length && opt.chapter < 0) {
+        const next = () => { sheet('text'); page.dataset.chapter = 'g'; };
+        next(); body.append(h('header', { class: 'bk-ch' }, h('h2', {}, 'Glosari'), orn()));
+        for (const g of d.glossary) { const x = h('p', { class: 'bk-gl' }, h('b', { dir: 'auto' }, g.s), h('span', { dir: 'auto' }, g.t)); body.append(x); if (!fits()) { x.remove(); next(); body.append(x); } }
+        text.push(...pages.slice(text.length));
+      }
+      text.forEach((p, i) => { // pengepala dan nombor halaman
+        const c = d.chapters[p.dataset.chapter];
+        if (!p.classList.contains('first')) p.prepend(h('div', { class: 'bk-h', 'aria-hidden': 'true' }, h('span', { dir: 'auto' }, i % 2 ? d.title : c?.title || 'Glosari')));
+        p.append(h('div', { class: 'bk-f', 'aria-hidden': 'true' }, h('span', {}, num(i + 1, d.lang))));
+      });
+      pages.length = 0;
+      if (opt.toc && d.chapters.length > 1) {
+        sheet('toc'); body.append(h('header', { class: 'bk-ch' }, h('h2', { class: ARAB.test(words(d.lang)[0]) ? 'ar' : null }, words(d.lang)[0]), orn()));
+        for (const [i, c] of d.chapters.entries()) {
+          const x = h('p', { class: 'bk-li' }, h('span', { dir: 'auto', class: ARAB.test(c.title) ? 'ar' : null }, c.title), h('i'), h('b', {}, num(starts[i], d.lang)));
+          body.append(x); if (!fits()) { x.remove(); sheet('toc'); body.append(x); }
+        }
+        front.push(...pages);
+      }
+      const blank = () => { sheet('blank'); return page; };
+      if (opt.cover) { sheet('back'); body.append(h('div', { class: 'bk-cv' }, orn(), h('p', { class: 'bk-langs', dir: 'auto' }, d.title))); back.push(page); }
+      if (opt.cover && front.length % 2) front.push(blank()); // bab pertama bermula di halaman kanan
+      const out = [...front, ...text], step = opt.fold ? 4 : opt.cover ? 2 : 1;
+      while ((out.length + back.length) % step) out.push(blank());
+      out.push(...back);
+      out.forEach((p, i) => p.classList.add((i % 2 === 0) !== rtl ? 'recto' : 'verso')); // recto: jilid di sebelah kiri fizikal
+      return { pages: out, rtl, W, H, free: () => urls.forEach((u) => URL.revokeObjectURL(u)) };
+    } catch (e) { urls.forEach((u) => URL.revokeObjectURL(u)); throw e; } finally { host.remove(); }
+  }
+
+  /* ── Cetak ── saiz kertas ditetapkan melalui @page; buku lipat menyusun dua halaman pada setiap muka helaian */
+  let rule = null;
+  function impose(made) {
+    const p = made.pages.map((x) => x.cloneNode(true)), n = p.length, out = [];
+    const put = (a, b) => { const s = h('div', { class: 'bk-sheet' }, made.rtl ? [b, a] : [a, b]); s.style.width = made.W * 2 + 'mm'; s.style.height = made.H + 'mm'; out.push(s); };
+    for (let i = 0; i < n / 4; i++) { put(p[n - 1 - 2 * i], p[2 * i]); put(p[2 * i + 1], p[n - 2 - 2 * i]); }
+    return out;
+  }
+  async function print(made, opt, name) {
+    const root = document.getElementById('print');
+    root.replaceChildren(...(opt.fold ? impose(made) : made.pages.map((x) => x.cloneNode(true))));
+    for (const x of root.children) x.style.height = `calc(${made.H}mm - 1px)`; // elak helaian kosong akibat pembundaran
+    rule = rule || new CSSStyleSheet();
+    rule.replaceSync(`@page{size:${opt.fold ? made.W * 2 : made.W}mm ${made.H}mm;margin:0}`);
+    if (!document.adoptedStyleSheets.includes(rule)) document.adoptedStyleSheets = [...document.adoptedStyleSheets, rule];
+    const ims = [...root.querySelectorAll('img')]; ims.forEach((i) => { i.loading = 'eager'; });
+    await Promise.all([document.fonts.ready, ...ims.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))]);
+    const old = document.title; document.title = name; window.print(); document.title = old;
+  }
+  const clear = () => { document.getElementById('print').replaceChildren(); if (rule) document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== rule); };
+  return { COLORS, PAPERS, palette, contrast, SIZES, THEMES, LAYOUTS, SHEET, DEFAULTS, gather, paginate, print, clear };
+};
+</script>
+<script>'use strict';
 (() => {
   if (SB.framed) return;
   const { db, api, io, prefs } = SB;
@@ -1130,7 +1409,7 @@ SB.engine = (() => {
     shelf: 'M4 4v16M9 4v16M4 20h16M13 5l5-1 2 15-5 1z', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
     back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', plus: 'M12 5v14M5 12h14', list: 'M4 6h16M4 12h16M4 18h10', spark: 'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z',
     down: 'M12 4v11M7 11l5 5 5-5M5 20h14', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', play: 'M7 5l12 7-12 7z', stop: 'M6 6h12v12H6z', edit: 'M4 20l1-4L16 5l3 3L8 19z',
-    redo: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', check: 'M5 12l5 5 9-10', x: 'M6 6l12 12M18 6L6 18', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', text: 'M4 18L9 6l5 12M6 14h6M15 18l3-7 3 7M16 16h4',
+    redo: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', check: 'M5 12l5 5 9-10', print: 'M7 9V3h10v6M7 18H4v-8h16v8h-3M7 14h10v7H7z', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', text: 'M4 18L9 6l5 12M6 14h6M15 18l3-7 3 7M16 16h4',
     book: 'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14', cloud: 'M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z', swap: 'M4 9h15l-4-4M20 15H5l4 4', x: 'M6 6l12 12M18 6L6 18'
   };
   const ic = (n) => svg('svg', { class: 'i', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: ICON[n] }));
@@ -1220,15 +1499,17 @@ SB.engine = (() => {
   /* ── Navigasi ── */
   const NAV = [['rak', 'Rak Buku', 'shelf'], ['jelajah', 'Jelajah', 'search'], ['tetapan', 'Tetapan', 'gear']];
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+  let leave = null;
   const route = guard(async () => {
     const [name, id, c] = location.hash.slice(1).split('/');
     const token = ++viewNo;
     speech.stop(); clearInterval(ticker);
     if (name !== 'baca') { R = null; document.body.classList.remove('full'); }
-    const page = name === 'baca' ? await reader(id, Number(c)) : name === 'jelajah' ? explore() : name === 'tetapan' ? await settings() : await library();
+    const page = name === 'baca' ? await reader(id, Number(c)) : name === 'bina' ? await studio(id) : name === 'jelajah' ? explore() : name === 'tetapan' ? await settings() : await library();
     if (token !== viewNo || !page) return;
+    leave?.(); leave = page.leave || null;
     const oldCovers = covers.splice(0, covers.length - (page.covers || 0));
-    $('#nav').replaceChildren(...NAV.map(([k, t, i]) => h('a', { href: '#' + k, 'aria-current': k === (name || 'rak') || (name === 'baca' && k === 'rak') ? 'page' : null }, ic(i), t)));
+    $('#nav').replaceChildren(...NAV.map(([k, t, i]) => h('a', { href: '#' + k, 'aria-current': k === (name || 'rak') || (/^(baca|bina)$/.test(name) && k === 'rak') ? 'page' : null }, ic(i), t)));
     $('#main').replaceChildren(page.el || page);
     oldCovers.forEach((u) => URL.revokeObjectURL(u));
     window.scrollTo(0, 0);
@@ -1298,7 +1579,7 @@ SB.engine = (() => {
       return h('article', { class: 'book' }, h('button', { type: 'button', class: 'cover', 'aria-label': `Baca ${b.title}`, onclick: (e) => openCover(e.currentTarget, b.id) }, book3d(cover(b))),
         h('h3', { dir: 'auto' }, b.title), h('p', { dir: 'auto' }, b.author || 'Penulis tidak dinyatakan'),
         h('div', { class: 'meter', role: 'img', 'aria-label': `${Math.floor(pct * 100)}% diterjemah` }, m),
-        h('div', { class: 'row' }, h('p', { class: 'grow' }, `${doneCh(b, lang)}/${b.toc.length} bab · ${SB.langs[lang][0]}`), ibtn(`Padam ${b.title}`, () => removeBook(b), 'trash', 'plain')));
+        h('div', { class: 'row' }, h('p', { class: 'grow' }, `${doneCh(b, lang)}/${b.toc.length} bab · ${SB.langs[lang][0]}`), ibtn(`Bina buku ${b.title}`, () => go('#bina/' + b.id), 'print', 'plain'), ibtn(`Padam ${b.title}`, () => removeBook(b), 'trash', 'plain')));
     };
     draw();
     const langs = new Set(books.flatMap((b) => Object.keys(b.progress || {})));
@@ -1399,7 +1680,7 @@ SB.engine = (() => {
         h('div', { class: 'tools' },
           select('Bahasa asal', langList(true), b.srcLang, (v) => { setBook({ srcLang: v }); drawText(); }), ibtn('Tukar arah bahasa', () => swapLang(), 'swap', 'plain'),
           select('Terjemah ke', langList(), R.lang, async (v) => { await setBook({ lang: v }); SB.savePrefs({ lang: v }); reopen(); }),
-          h('div', { class: 'row acts' }, btn('Terjemah bab', () => translate([R.c]), 'pri', 'spark'), btn('Semua bab', () => translate(b.toc.map((_, i) => i))), btn('Lagi', moreBox, 'plain')),
+          h('div', { class: 'row acts' }, btn('Terjemah bab', () => translate([R.c]), 'pri', 'spark'), btn('Semua bab', () => translate(b.toc.map((_, i) => i))), btn('Bina buku', () => go('#bina/' + b.id), '', 'print'), btn('Lagi', moreBox, 'plain')),
           h('div', { class: 'row second' }, view, h('div', { class: 'row only-l' }, styleFields()))),
         h('div', { class: 'leafwrap' }, page),
         h('div', { class: 'pn' }, btn('Bab sebelum', () => go(`#baca/${b.id}/${R.c - 1}`), '', 'back', { disabled: R.c === 0 }), btn('Bab seterusnya', () => go(`#baca/${b.id}/${R.c + 1}`), 'pri', 'next', { disabled: R.c >= b.toc.length - 1 }))));
@@ -1642,32 +1923,76 @@ SB.engine = (() => {
   const moreBox = guard(async () => {
     const it = (icon, t, v) => [t, v, icon];
     const act = await new Promise((res) => {
-      const d = dialog('Pilihan buku', h('div', { class: 'stack' }, h('div', { class: 'row only-s' }, styleFields()), h('div', { class: 'two' }, [it('down', 'Eksport buku', 'export'), it('check', 'Semak kualiti bab', 'qa'), it('book', 'Glosari nama & istilah', 'gloss'), it('copy', 'Muat turun nota AI', 'notes'), it('cloud', 'Simpan ke Google Sheets', 'push'), it('cloud', 'Pulihkan dari Google Sheets', 'pull')].map(([t, v, i]) => btn(t, (e) => { e.target.closest('dialog').remove(); res(v); }, '', i)))), [['Tutup', null, 'plain']]);
+      const d = dialog('Pilihan buku', h('div', { class: 'stack' }, h('div', { class: 'row only-s' }, styleFields()), h('div', { class: 'two' }, [it('print', 'Bina dan cetak buku', 'bind'), it('check', 'Semak kualiti bab', 'qa'), it('book', 'Glosari nama & istilah', 'gloss'), it('copy', 'Muat turun nota AI', 'notes'), it('cloud', 'Simpan ke Google Sheets', 'push'), it('cloud', 'Pulihkan dari Google Sheets', 'pull')].map(([t, v, i]) => btn(t, (e) => { e.target.closest('dialog').remove(); res(v); }, '', i)))), [['Tutup', null, 'plain']]);
       d.then(() => res(null));
     });
-    if (act) ({ export: exportBox, qa: qaBox, gloss: glossBox, notes: saveNotes, push: pushBook, pull: pullBook })[act]();
+    if (act) ({ bind: () => go('#bina/' + R.book.id), qa: qaBox, gloss: glossBox, notes: saveNotes, push: pushBook, pull: pullBook })[act]();
   });
   function save(blob, name) { const u = URL.createObjectURL(blob); h('a', { href: u, download: name }).click(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
-  const exportBox = guard(async () => {
-    const { book, lang } = R, fmt = select('Format', [['epub', 'EPUB (e-book)'], ['docx', 'Word (.docx)'], ['pdf', 'PDF / cetak'], ['html', 'Laman web (.html)']], 'epub'), mode = select('Kandungan', [['t', 'Terjemahan sahaja'], ['b', 'Dwibahasa']], 't'), pic = h('input', { type: 'checkbox', checked: true });
-    const left = totalParas(book) - Object.values(book.progress?.[lang] || {}).reduce((a, x) => a + x, 0);
-    if (!(await dialog('Eksport buku', h('div', { class: 'stack' }, h('label', { class: 'f' }, 'Format', fmt), h('label', { class: 'f' }, 'Kandungan', mode), book.pics > 0 && h('label', { class: 'c' }, pic, 'Sertakan gambar'), left > 0 && h('p', { class: 'note' }, `${left} perenggan belum diterjemah ke ${SB.langs[lang][0]}. Teks asalnya akan digunakan.`)), [['Batal', null, 'plain'], ['Eksport', true, 'pri']]))) return;
-    const d = { id: book.id, title: book.title, author: book.author, lang, srcLang: book.srcLang, bilingual: mode.value === 'b', chapters: [] };
-    for (let i = 0; i < book.toc.length; i++) {
-      const [ch, tr] = await Promise.all([db.chapter(book.id, i), db.trans(book.id, lang, i)]);
-      d.chapters.push({ title: tr.items[-1]?.t || ch.title, rows: [], end: [] });
-      const pics = async (k) => (pic.checked ? (await Promise.all((ch.figs?.[k] || []).map((f) => db.image(book.id, f[0])))).filter(Boolean) : []), c = d.chapters.at(-1);
-      for (const [k, o] of ch.paras.entries()) c.rows.push({ figs: await pics(k), ...(tr.items[k] ? { o, t: tr.items[k].t, ok: true } : { o: '', t: o }) });
-      c.end = await pics(ch.paras.length);
-    }
-    const name = `${io.fileName(book.title)} (${SB.langs[lang][0]})`;
-    if (fmt.value === 'pdf') {
-      const dir = SB.dir(lang), made = [], fig = (l) => l.map((p) => { const u = URL.createObjectURL(p.blob); made.push(u); return h('img', { src: u, alt: '' }); });
-      $('#print').replaceChildren(h('h1', { dir: 'auto' }, d.title), h('p', { class: 'by', dir: 'auto' }, d.author || ''), ...d.chapters.map((c) => h('section', {}, h('h2', { dir }, c.title), c.rows.map((r) => [fig(r.figs), d.bilingual && r.o && h('p', { class: 'o', dir: SB.dir(d.srcLang) }, r.o), r.t && h('p', { dir: r.ok ? dir : 'auto' }, r.t)]), fig(c.end))));
-      await Promise.all([document.fonts.ready, ...[...document.querySelectorAll('#print img')].map((i) => i.decode().catch(() => {}))]);
-      const old = document.title; document.title = name; window.print(); document.title = old; setTimeout(() => made.forEach((u) => URL.revokeObjectURL(u)), 60000);
-    } else save(await { epub: io.toEpub, docx: io.toDocx, html: io.toHtml }[fmt.value](d), `${name}.${fmt.value}`);
-  });
+  /* ── Bina buku: pratonton halaman sebenar, cetak dan simpan ── */
+  const binder = SB.binder({ h, db, io });
+  async function studio(id) {
+    const book = await db.book(id);
+    if (!book) { toast('Buku ini tiada di rak anda.', true); go('#rak'); return null; }
+    const o = { ...binder.DEFAULTS, ...prefs.bind, title: book.title, author: book.author || '', maker: prefs.maker || '', chapter: -1 };
+    for (const [k, list] of [['size', binder.SIZES], ['theme', binder.THEMES], ['layout', binder.LAYOUTS], ['paper', binder.PAPERS]]) if (!Object.hasOwn(list, o[k])) o[k] = binder.DEFAULTS[k];
+    if (!['auto', 'custom'].includes(o.color) && !Object.hasOwn(binder.COLORS, o.color)) o.color = 'auto';
+    let lang = bestLang(book), made = null, ctl = null, timer = 0;
+    const view = h('div', { class: 'bk-view' }), info = h('p', { class: 'bk-status', role: 'status' }), notes = h('div', { class: 'stack' });
+    const name = () => `${io.fileName(o.title || book.title)} (${SB.langs[lang][0]})`;
+    const keep = () => { const { size, theme, layout, text, fold, cover: cv, toc, pics, color, own, paper } = o; SB.savePrefs({ bind: { size, theme, layout, text, fold, cover: cv, toc, pics, color, own, paper }, maker: o.maker }); };
+    const acts = [];
+    const fit = () => { // skala halaman sebenar supaya muat pada skrin
+      if (!made || !view.clientWidth) return;
+      const w = view.clientWidth - 24, two = w > 620, k = Math.min(two ? (w - 18) / 2 : w, 460) / (made.W * 96 / 25.4);
+      view.classList.toggle('two', two); view.style.setProperty('--k', k); view.style.setProperty('--sw', made.W + 'mm'); view.style.setProperty('--sh', made.H + 'mm');
+    };
+    new ResizeObserver(fit).observe(view);
+    const build = guard(async () => {
+      ctl?.abort(); const mine = (ctl = new AbortController());
+      acts.forEach((b) => { b.disabled = true; }); info.textContent = 'Menyusun halaman…'; view.classList.add('busy');
+      try {
+        const d = await binder.gather(book, lang, o);
+        const next = await binder.paginate(d, o, { sig: mine.signal, progress: (r, n) => { info.textContent = `Menyusun halaman… ${Math.round(r * 100)}%`; if (!view.isConnected && n > 30) mine.abort(); } });
+        if (mine !== ctl) return next.free();
+        made?.free(); made = next; made.data = d;
+        view.dir = made.rtl ? 'rtl' : 'ltr';
+        view.replaceChildren(h('div', { class: 'bk-slot gap', 'aria-hidden': 'true' }), ...made.pages.map((p) => h('div', { class: 'bk-slot' }, p)));
+        fit(); view.scrollTop = 0;
+        const n = made.pages.length;
+        info.textContent = o.fold ? `${n} halaman buku pada ${n / 4} helai kertas ${binder.SHEET[o.size]}` : `${n} halaman, saiz ${binder.SIZES[o.size][0]}`;
+        notes.replaceChildren(...[
+          d.missing && h('p', { class: 'note' }, `${d.missing} perenggan belum diterjemah ke ${SB.langs[lang][0]}. Hanya teks asalnya akan dicetak.`),
+          o.fold && h('p', { class: 'note' }, `Cetak pada kertas ${binder.SHEET[o.size]}, dua muka, pilihan “Flip on short edge”. Kemudian lipat di tengah dan kokot.`),
+          o.layout === 'lines' && h('p', { class: 'hint' }, 'Ayat dipasangkan jika bilangan ayat asal dan terjemahannya sama. Perenggan lain dipaparkan secara penuh.')
+        ].filter(Boolean));
+        acts.forEach((b) => { b.disabled = false; });
+      } catch (e) { if (e.code !== 'ABORT') { info.textContent = 'Buku tidak dapat disusun.'; throw e; } } finally { if (mine === ctl) view.classList.remove('busy'); }
+    });
+    const set = (k, v, wait = 0) => { o[k] = v; keep(); clearTimeout(timer); timer = setTimeout(build, wait); };
+    const list = (x) => Object.entries(x).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]);
+    const pick = (label, k, opts) => h('label', { class: 'f' }, label, select(label, opts, o[k], (v) => set(k, v)));
+    const tick = (label, k) => h('label', { class: 'c' }, h('input', { type: 'checkbox', checked: o[k], onchange: (e) => set(k, e.target.checked) }), label);
+    const field = (label, k, ph) => h('label', { class: 'f' }, label, h('input', { value: o[k], maxlength: 200, placeholder: ph, dir: 'auto', oninput: (e) => set(k, e.target.value, 700) }));
+    const themes = h('div', { class: 'bk-themes', role: 'radiogroup', 'aria-label': 'Reka bentuk' }, Object.entries(binder.THEMES).map(([k, t]) => h('label', { class: 'bk-sw bk-' + k }, h('input', { type: 'radio', name: 'bk-theme', value: k, checked: o.theme === k, onchange: () => set('theme', k) }), h('span', { class: 'bk-mini', 'aria-hidden': 'true' }, h('i'), h('b'), h('u'), h('b'), h('u')), h('span', {}, t))));
+    const dot = (k, name, c1, c2, extra) => { const i = h('i', { 'aria-hidden': 'true' }); i.style.setProperty('--c1', c1); i.style.setProperty('--c2', c2); return h('label', { class: 'bk-dot' }, h('input', { type: 'radio', name: 'bk-color', value: k, checked: o.color === k, onchange: () => set('color', k) }), extra || i, name); };
+    const own = h('input', { type: 'color', value: o.own, 'aria-label': 'Pilih warna sendiri', oninput: (e) => { o.color = 'custom'; own.previousElementSibling.checked = true; set('own', e.target.value, 300); } });
+    const colors = h('div', { class: 'bk-colors', role: 'radiogroup', 'aria-label': 'Warna buku' }, dot('auto', 'Asal', 'linear-gradient(135deg,#174a8c 50%,#fffaf0 50%)', '#d29a2e'), Object.entries(binder.COLORS).map(([k, [t, a, g]]) => dot(k, t, a, g)), dot('custom', 'Warna sendiri', '', '', own));
+    const langs = Object.keys(book.progress || {}).filter((l) => SB.langs[l] && Object.values(book.progress[l]).some(Boolean)); if (!langs.includes(lang)) langs.unshift(lang);
+    const out = (label, ext, fn) => { const b = btn(label, guard(async () => save(await fn(made.data), `${name()}.${ext}`)), '', 'down'); acts.push(b); return b; };
+    const go2 = btn('Cetak atau simpan PDF', guard(async () => { info.textContent = 'Menyediakan cetakan…'; await binder.print(made, o, name()); info.textContent = 'Dalam tetingkap cetak, pilih pencetak anda atau “Save as PDF”.'; }), 'pri', 'print'); acts.push(go2);
+    const panel = h('section', { class: 'card stack bk-panel' }, h('h2', {}, 'Bina buku'),
+      h('h3', {}, 'Reka bentuk'), themes,
+      h('h3', {}, 'Warna'), colors, pick('Warna kertas', 'paper', list(binder.PAPERS)),
+      pick('Susunan teks', 'layout', list(binder.LAYOUTS)),
+      h('div', { class: 'two' }, pick('Saiz buku', 'size', list(binder.SIZES)), pick('Saiz tulisan', 'text', [['s', 'Kecil'], ['m', 'Sederhana'], ['l', 'Besar'], ['xl', 'Sangat besar']])),
+      h('div', { class: 'two' }, h('label', { class: 'f' }, 'Bahasa terjemahan', select('Bahasa terjemahan', langs.map((l) => [l, SB.langLabel(l)]), lang, (v) => { lang = v; build(); })), h('label', { class: 'f' }, 'Bahagian', select('Bahagian', [[-1, 'Semua bab'], ...book.toc.map((t, i) => [i, `${i + 1}. ${t.title.slice(0, 50)}`])], -1, (v) => set('chapter', Number(v))))),
+      field('Tajuk pada kulit', 'title'), field('Penulis asal', 'author'), field('Penterjemah atau penyusun', 'maker', 'Pilihan'),
+      h('div', { class: 'bk-ticks' }, tick('Kulit depan dan belakang', 'cover'), tick('Halaman kandungan', 'toc'), book.pics > 0 && tick('Gambar', 'pics'), tick('Buku lipat (kokot di tengah)', 'fold')),
+      notes, h('div', { class: 'stack' }, h('h3', {}, 'Simpan sebagai fail'), h('div', { class: 'row' }, out('EPUB', 'epub', io.toEpub), out('Word', 'docx', io.toDocx), out('Laman web', 'html', io.toHtml))));
+    const root = h('div', { class: 'bk-studio' }, h('div', { class: 'row bk-top' }, btn('Kembali membaca', () => go('#baca/' + id), 'plain', 'back'), h('div', { class: 'row' }, info, go2)), panel, h('section', { class: 'bk-stage', 'aria-label': 'Pratonton buku' }, view));
+    return { el: root, after: build, leave: () => { ctl?.abort(); clearTimeout(timer); made?.free(); made = null; binder.clear(); } };
+  }
   const saveNotes = guard(async () => {
     const n = (await db.notes(R.book.id)).sort((a, b) => a.c - b.c || a.at - b.at);
     if (!n.length) return toast('Belum ada nota. Gunakan Pembantu AI untuk menjana nota.');
