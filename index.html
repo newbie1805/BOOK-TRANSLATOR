@@ -2,7 +2,7 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06mXMUlB6+0ie9HUHnqGuzDitL9yzBgN0/v/XFxZsGM=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-E2cqAnEGJUCjNKQ9dw+/gDDgB4g1q39bJOOhYfukcAQ=' 'sha256-bMhFe5kKGX7ICI3k63LpuVHQGX4LpcfCmgAsDlZEWpA=' 'sha256-n6MtOsHlgdNudiGdA3cb4iW6NBpqfqRQ0Njj5U1IY3c=' 'sha256-3EjTEO1E1IZUsIrcle1mBPvFjUO5ZXUJs+p9eO0qYk4=' 'sha256-vnNSdxcmVOAjK48SvpkGbx44wqWI3PoMRAFIcbfKp40=' 'sha256-El/2FOAMXdcKNGIleq3nqJTvn33PMqGZYiDYwZtIZxQ=' 'sha256-ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I='; style-src 'sha256-+2hQeayzc3BJrG5aUUYEJ+iNFBa3fmKRxpx9BpG8wY4='; font-src data:; img-src 'self' blob: data: https://www.gutenberg.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://gutendex.com; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; trusted-types sbt; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06mXMUlB6+0ie9HUHnqGuzDitL9yzBgN0/v/XFxZsGM=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-E2cqAnEGJUCjNKQ9dw+/gDDgB4g1q39bJOOhYfukcAQ=' 'sha256-3GxuAGABtzbAU3Lra1t2g0Nq157Q1Bcs1X7Qg3OS098=' 'sha256-8TI8C0HJL1dEshkrAD4n/waAzOY/r9QgfQqAPbeqOMk=' 'sha256-852Vb2kjBGSCAb+4fL2lqOTwQxMl46WK33x0CE7vyps=' 'sha256-AYdEYAlqFZgZfirZqeHU3Ns+DsV+0seH5kV5vHOJCRA=' 'sha256-tiSBk6lieFAUv+2mhpRfHOPqHIsSJjoHsDgbDbwxb0U=' 'sha256-1mLI7PIcIi+h2tsuNv7H+rkKM16PxDbuO2Dps7WcbUA=' 'sha256-ROxvARAn7nd5E4a2bBSHal/CniC/BDPAfGcm//chK3I='; style-src 'sha256-d24bFKoj4cKSfECBGl2qeyoMd7ahlis6NJwelAELS0k='; font-src data:; img-src 'self' blob: data: https://www.gutenberg.org; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://gutendex.com; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; trusted-types sbt; require-trusted-types-for 'script'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Baca buku dalam bahasa anda. Import EPUB, terjemah dengan AI, dan baca dwibahasa.">
@@ -249,6 +249,8 @@ div.cover:hover .b3{transform:rotateY(12deg) translateY(-6px)}
 #print img{display:block;max-width:100%;max-height:22cm;margin:0 auto .8em;break-inside:avoid}
 @media(max-width:599px){.pair.scan,.v-side .pair.scan{grid-template-columns:1fr;gap:.8rem}}
 .secs{font-weight:400;color:var(--m);font-variant-numeric:tabular-nums}
+#job.bad{border-color:var(--bad,#c0392b);flex-wrap:wrap}#job.bad p{margin:.2rem 0 0;font-size:.95rem}#job.bad{flex-direction:column;align-items:stretch;gap:.7rem}#job.bad>.row{display:flex;flex-wrap:wrap;gap:.6rem}#job.bad .row button{white-space:nowrap}#job .secs{font-size:.9rem}
+.checks{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.5rem}.checks li{display:flex;gap:.6rem;align-items:flex-start}.checks svg{flex:none;width:1.3rem;height:1.3rem;margin-top:.1rem}.checks .ok svg{color:#1d8a55}.checks .no svg{color:#c0392b}
 </style>
 <script>'use strict';
 /* Dimuatkan dahulu: perlindungan clickjacking, Trusted Types dan tema. */
@@ -434,9 +436,9 @@ SB.db = (() => {
         chapters.forEach((ch, i) => s('chapters').put({ key: `${book.id}|${i}`, bookId: book.id, title: ch.title, paras: ch.paras, figs: ch.figs, scans: ch.scans }));
       });
     },
-    setPara: (id, c, i, text) => tx(['chapters'], 'readwrite', (s) => {
+    setPara: (id, c, i, text, blank) => tx(['chapters'], 'readwrite', (s) => {
       const r = s('chapters').get(`${id}|${c}`);
-      r.onsuccess = () => { if (r.result) { r.result.paras[i] = text; s('chapters').put(r.result); } };
+      r.onsuccess = () => { if (r.result) { r.result.paras[i] = text; r.result.blank = [...new Set(r.result.blank)].filter((x) => x !== i).concat(blank ? [i] : []); s('chapters').put(r.result); } };
     }),
     patchBook: (id, patch) => tx(['books'], 'readwrite', (s) => {
       const r = s('books').get(id);
@@ -718,7 +720,8 @@ SB.io = (() => {
     if (head[0] === 0x50 && head[1] === 0x4b) return fromEpub(buf);   // semak kandungan, bukan nama fail
     if (head[0] === 0x25 && head[1] === 0x50) {
       const p = await SB.pdf.read(buf, file.name.replace(/\.[^.]+$/, ''), opt);
-      return makeBook(p, p.chapters, p.cover);
+      const made = await makeBook(p, p.chapters, p.cover); made.skipped = p.skipped;
+      return made;
     }
     if (!/\.(txt|md)$/i.test(file.name)) throw oops('Pilih fail EPUB, PDF atau TXT.');
     return fromText(decode(buf), file.name.replace(/\.[^.]+$/, ''), '');
@@ -807,6 +810,18 @@ SB.pdf = (() => {
     return new Worker(SB.trusted.createScriptURL(url), { type: 'module' });
   }
 
+  /* Jadual aksara Cina, Jepun dan Korea. Dimuatkan hanya jika PDF memerlukannya. */
+  let cmaps = null;
+  class CMaps {
+    async fetch({ name }) {
+      cmaps = cmaps || fetch('cmaps.zip').then((r) => { if (!r.ok) throw new Error('cmaps.zip'); return r.arrayBuffer(); }).then((b) => JSZip.loadAsync(b));
+      const f = /^[\w-]+$/.test(name) && (await cmaps.catch((e) => { cmaps = null; throw e; })).file(name + '.bcmap');
+      if (!f) throw new Error('CMap tidak ditemui');
+      return { cMapData: await f.async('uint8array'), isCompressed: true };
+    }
+  }
+  const within = (p, ms) => { let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error('lambat')), ms); })]).finally(() => clearTimeout(t)); };
+
   /* Gabungkan cebisan teks PDF kepada baris, kemudian perenggan */
   const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
   function lines(content) {
@@ -874,6 +889,12 @@ SB.pdf = (() => {
     for (const w of t.match(/[\u0621-\u064a\u064b-\u0652]+/g) || []) { s.words++; if (w.replace(/[\u064b-\u0652]/g, '').length > 13) s.long++; }
   }
   const arabicBroken = (s) => (s.bad > 2 && s.bad > s.good * 0.5) || (s.words > 15 && s.long > s.words * 0.08);
+  /* Tulisan Indik, Khmer dan Burma: tanda vokal di awal perkataan atau selepas virama bermakna susunan huruf telah rosak dalam PDF */
+  const INDIC = /[\u0900-\u0dff\u1000-\u109f\u1780-\u17ff]/g;
+  const mostlyIndic = (t) => (t.match(INDIC) || []).length > t.replace(/\s/g, '').length * 0.4;
+  function indicStats(t, s) {
+    for (const w of t.split(/\s+/)) if (w.match(INDIC)) { s.words++; if (/^\p{M}/u.test(w) || /[\u094d\u09cd\u0a4d\u0acd\u0b4d\u0bcd\u0c4d\u0ccd\u0d4d][\u093e-\u094c\u09be-\u09cc\u0bbe-\u0bcc\u0c3e-\u0c4c\u0cbe-\u0ccc\u0d3e-\u0d4c]/.test(w)) s.bad++; }
+  }
   const mostlyArabic = (t) => (t.match(/[\u0600-\u06ff\ufb50-\ufefc]/g) || []).length > t.replace(/\s/g, '').length * 0.4;
 
   /* Bahagian halaman yang diliputi gambar terbesar (0..1) */
@@ -900,29 +921,35 @@ SB.pdf = (() => {
 
   async function read(buf, name, { mode = 'auto', progress = () => {}, signal } = {}) {
     const lib = await load(), port = worker(), w = new lib.PDFWorker({ port });
-    const task = lib.getDocument({ data: new Uint8Array(buf), worker: w, isEvalSupported: false, enableXfa: false, verbosity: 0, maxImageSize: 80e6 });
+    const task = lib.getDocument({ data: new Uint8Array(buf), worker: w, isEvalSupported: false, enableXfa: false, CMapReaderFactory: CMaps, useWorkerFetch: false, verbosity: 0, maxImageSize: 80e6 });
     const stop = () => { if (signal?.aborted) throw Object.assign(new Error('Dihentikan'), { code: 'ABORT' }); };
-    const dead = new Promise((_, rej) => { port.addEventListener('error', () => rej(oops('Pembaca PDF tidak dapat dimulakan.'))); });
+    const dead = new Promise((_, rej) => { port.addEventListener('error', () => rej(oops('Pembaca PDF terhenti. Muat semula halaman ini dan cuba lagi.'))); });
     dead.catch(() => {});
     try {
       let doc;
       try { doc = await Promise.race([task.promise, dead]); } catch (e) { throw e.friendly ? e : oops(e.name === 'PasswordException' ? 'PDF ini berkunci kata laluan. Buka kuncinya dahulu.' : 'Fail PDF ini rosak atau tidak sah.'); }
       if (doc.numPages > MAX_PAGES) throw oops(`PDF ini melebihi ${MAX_PAGES} halaman. Bahagikan kepada beberapa fail.`);
-      const pages = [], ar = { bad: 0, good: 0, words: 0, long: 0 }; let cover = null;
-      for (let n = 1; mode !== 'image' && n <= Math.min(doc.numPages, 15); n++) { stop(); const t = lines(await (await doc.getPage(n)).getTextContent()).map((l) => l.text).join('\n'); if (mostlyArabic(t)) arabicStats(t, ar); }
-      const broken = arabicBroken(ar);
+      const pages = [], ar = { bad: 0, good: 0, words: 0, long: 0 }, ind = { words: 0, bad: 0 }; let cover = null;
+      for (let n = 1; mode !== 'image' && n <= Math.min(doc.numPages, 15); n++) { stop(); const t = lines(await (await doc.getPage(n)).getTextContent()).map((l) => l.text).join('\n'); if (mostlyArabic(t)) arabicStats(t, ar); if (mostlyIndic(t)) indicStats(t, ind); }
+      const broken = arabicBroken(ar); const brokenIndic = ind.bad > ind.words * 0.03; let skipped = 0;
       for (let n = 1; n <= doc.numPages; n++) {
         stop(); progress(n, doc.numPages);
+        try { await Promise.race([dead, within((async () => {
         const page = await doc.getPage(n), vp = page.getViewport({ scale: 1 });
         if (n === 1) cover = (await draw(page, 640, 0.8)).blob;
         const ls = mode === 'image' ? [] : lines(await page.getTextContent()), all = ls.map((l) => l.text).join('');
-        const junk = (broken && mostlyArabic(all)) || (all.match(/[\ufffd\ue000-\uf8ff]/g) || []).length > all.length * 0.08;
+        const junk = (broken && mostlyArabic(all)) || (brokenIndic && mostlyIndic(all)) || (all.match(/[\ufffd\ue000-\uf8ff]/g) || []).length > all.length * 0.08 || (all.match(/\0/g) || []).length > all.length * 0.01; // \0: huruf tanpa padanan Unicode, jadi teksnya hilang
         const area = mode === 'image' ? 1 : await pictureArea(page, lib, vp).catch(() => 0);
         const enough = all.replace(/[\s\d]/g, '').length;
         if (mode === 'image' || junk || (enough < 25 && area > 0.12)) pages.push({ scan: await draw(page, 1700, 0.82) });
         else pages.push({ ls, vh: vp.height, y0: page.view[1], pic: area > 0.05 ? await draw(page, 1100, 0.8) : null });
         page.cleanup();
+        })(), 45000)]); } catch (e) { // satu halaman rosak tidak menggagalkan seluruh buku
+          if (e.friendly || e.code) throw e;
+          pages.length = Math.min(pages.length, n - 1); pages[n - 1] = { ls: [], vh: 1, y0: 0, pic: null }; skipped++;
+        }
       }
+      if (skipped === doc.numPages) throw oops('Halaman PDF ini tidak dapat dibaca.');
       // Buang pengepala, pengaki dan nombor halaman yang berulang
       const key = (t) => t.replace(/\d+/g, '#').toLowerCase(), seen = new Map(), edge = (p) => p.ls.filter((l) => { const r = (l.y - p.y0) / p.vh; return r > 0.9 || r < 0.09; });
       const texts = pages.filter((p) => p.ls);
@@ -948,7 +975,7 @@ SB.pdf = (() => {
       });
       for (const c of chapters) if (!c.title) c.title = c.from === c.to ? `Halaman ${c.from + 1}` : `Halaman ${c.from + 1}–${c.to + 1}`;
       const info = (await doc.getMetadata().catch(() => ({ info: {} }))).info || {}, t = String(info.Title || '').trim();
-      return { title: t && !/^(untitled|microsoft word|about:blank|.*\.(docx?|pdf|indd|html?)$)/i.test(t) ? t : name, author: String(info.Author || ''), lang: info.Language || 'auto', chapters, cover, scans: pages.filter((p) => p.scan).length };
+      return { title: t && !/^(untitled|microsoft word|about:blank|.*\.(docx?|pdf|indd|html?)$)/i.test(t) ? t : name, author: String(info.Author || ''), lang: info.Language || 'auto', chapters, cover, scans: pages.filter((p) => p.scan).length, skipped };
     } finally { task.destroy().catch(() => {}).finally(() => port.terminate()); }
   }
   return { read };
@@ -964,7 +991,7 @@ SB.api = (() => {
   function save(url, code, remember) {
     if (!URL_OK.test(url)) throw Object.assign(new Error('URL mesti bermula dengan https://script.google.com/macros/s/ dan berakhir dengan /exec'), { code: 'CFG' });
     if (code.length < 20) throw Object.assign(new Error('Kod Akses terlalu pendek. Salin keseluruhan kod daripada Execution log.'), { code: 'CFG' });
-    clear();
+    clear(); seen = 0;
     localStorage.setItem('sbt-url', url);
     (remember ? localStorage : sessionStorage).setItem('sbt-code', code);
   }
@@ -972,27 +999,110 @@ SB.api = (() => {
     for (const s of [sessionStorage, localStorage]) { s.removeItem('sbt-code'); s.removeItem('sbt-url'); }
   }
 
+  const NEED = 3; let seen = 0; // versi Code.gs yang diperlukan, dan versi yang menjawab
+  const LIMIT = { ping: 40000, translateBatch: 125000, readPage: 125000, diagnose: 125000 }; // lebih panjang daripada masa kerja maksimum backend
   async function call(action, data = {}, signal) {
     const { url, code } = cfg();
     if (!URL_OK.test(url) || !code) throw Object.assign(new Error('Sambungkan backend anda dalam Tetapan dahulu.'), { code: 'NO_CONFIG' });
-    const timeout = AbortSignal.timeout(180000);
-    let res;
+    const ctl = new AbortController(), stop = () => ctl.abort(); let late = false, res, body;
+    const timer = setTimeout(() => { late = true; stop(); }, LIMIT[action] || 120000);
+    if (signal?.aborted) stop(); signal?.addEventListener('abort', stop);
     try {
       res = await fetch(url, {
         method: 'POST', body: JSON.stringify({ ...data, action, accessCode: code }), headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: signal ? AbortSignal.any([signal, timeout]) : timeout
+        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: ctl.signal
       });
-    } catch (e) {
+      body = await res.text();
+    } catch {
       if (signal?.aborted) throw Object.assign(new Error('Dihentikan'), { code: 'ABORT' });
-      if (timeout.aborted) throw Object.assign(new Error('Pelayan mengambil masa lebih 3 minit.'), { code: 'NET' });
+      if (late) throw Object.assign(new Error('Apps Script tidak menjawab dalam masa yang ditetapkan.'), { code: 'SLOW' });
       throw Object.assign(new Error(navigator.onLine ? 'Backend tidak dapat dihubungi. Semak URL dan pastikan akses deployment ditetapkan kepada “Anyone”.' : 'Tiada sambungan internet.'), { code: 'NET' });
-    }
+    } finally { clearTimeout(timer); signal?.removeEventListener('abort', stop); }
     let out;
-    try { out = await res.json(); } catch { throw Object.assign(new Error('Jawapan backend tidak sah. Pastikan deployment ditetapkan kepada “Anyone”.'), { code: 'NET' }); }
-    if (out?.status !== 'ok') throw Object.assign(new Error(String(out?.message || 'Ralat tidak diketahui').slice(0, 300)), { code: out?.code });
+    try { out = JSON.parse(body); } catch { throw Object.assign(new Error('Jawapan backend tidak sah. Pastikan deployment ditetapkan kepada “Anyone”.'), { code: 'NET' }); }
+    seen = Number(out?.v) || 0;
+    if (out?.status !== 'ok') throw Object.assign(new Error(String(out?.message || 'Ralat tidak diketahui').slice(0, 300)), { code: out?.code || 'SERVER', retryAfter: Number(out?.retryAfter) || 0 });
     return out;
   }
-  return { cfg, save, clear, call, ready: () => { const c = cfg(); return URL_OK.test(c.url) && !!c.code; }, remembered: () => { try { return !!localStorage.getItem('sbt-code'); } catch { return false; } } };
+  return { NEED, version: () => seen, cfg, save, clear, call, ready: () => { const c = cfg(); return URL_OK.test(c.url) && !!c.code; }, remembered: () => { try { return !!localStorage.getItem('sbt-code'); } catch { return false; } } };
+})();
+</script>
+<script>'use strict';
+/* Enjin terjemahan: beberapa permintaan kecil serentak, saiz menyesuaikan diri, dan pulih sendiri daripada kegagalan.
+   next(limit)  → unit seterusnya { items:[{id,text}], ... } atau null
+   work(unit, sig) → { left:[item yang belum dijawab] }; membuang ralat berkod jika gagal
+   lost(unit, sebab) → unit yang tidak dapat diterjemah walaupun sudah dipecahkan */
+SB.engine = (() => {
+  const LANES = 3, TARGET_MS = 14000, MIN = 700, MAX = 5000;
+  const SPLIT = new Set(['SLOW', 'TOO_LONG', 'AI_EMPTY', 'BLOCKED', 'SERVER']), SOFT = new Set(['BUSY', 'NET']);
+  const aborted = () => Object.assign(new Error('Dihentikan'), { code: 'ABORT' });
+  const size = (u) => u.items.reduce((a, x) => a + x.text.length, 0);
+
+  async function run({ next, work, lost, state = () => {}, sig, unitMs = 1000 }) {
+    const own = new AbortController(), stop = () => own.abort();
+    if (sig.aborted) throw aborted();
+    sig.addEventListener('abort', stop);
+    const redo = [];
+    let limit = 1200, roof = MAX, lanes = LANES, active = 0, ended = false, fatal = null, pausedTo = 0, softFails = 0, rateFails = 0, wake = [];
+    const nudge = () => { const w = wake; wake = []; w.forEach((f) => f()); };
+    own.signal.addEventListener('abort', nudge);
+    const nap = (ms) => new Promise((res) => { const t = setTimeout(res, ms); wake.push(() => { clearTimeout(t); res(); }); });
+    const rest = (ms, why) => { pausedTo = Math.max(pausedTo, Date.now() + ms); state({ why, until: pausedTo }); };
+    const again = (u, why) => { u.tries = (u.tries || 0) + 1; if (u.tries > 2) lost(u, why); else redo.unshift(u); };
+
+    function failed(u, e) {
+      if (SPLIT.has(e.code)) {
+        if (e.code === 'SLOW') { roof = Math.max(MIN, Math.min(roof, Math.round(size(u) * 0.6))); limit = Math.min(limit, roof); } // jangan ulang saiz yang sudah gagal
+        if (u.items.length > 1) { // pecah dua: perenggan bermasalah akhirnya terasing, yang lain tetap siap
+          const h = Math.ceil(u.items.length / 2);
+          redo.unshift({ ...u, items: u.items.slice(0, h) }, { ...u, items: u.items.slice(h) });
+        } else {
+          if (e.code === 'SLOW') u.tier = 'lite';
+          if (e.code === 'BLOCKED') u.plain = true;
+          again(u, e);
+        }
+      } else if (e.code === 'RATE') {
+        if (++rateFails > 8) throw e;
+        lanes = 1; redo.unshift(u); rest(Math.min(90, e.retryAfter || 20) * unitMs, 'Had Gemini seminit dicapai. Sambung sendiri dalam');
+      } else if (SOFT.has(e.code)) {
+        if (e.code === 'NET' && !navigator.onLine) throw e;
+        if (++softFails > 4) throw e;
+        lanes = Math.max(1, lanes - 1); redo.unshift(u); rest(Math.min(20, 2 ** softFails) * unitMs, `${e.message} Mencuba lagi dalam`);
+      } else throw e;
+    }
+
+    async function lane(n) {
+      while (!own.signal.aborted) {
+        const pause = pausedTo - Date.now();
+        if (pause > 0) { await nap(pause); continue; }
+        if (n >= lanes) { if (ended && !redo.length && !active) return; await nap(400); continue; }
+        active++; // dikira sebelum menunggu next(), supaya lorong lain tidak tamat awal
+        let u = redo.shift();
+        try {
+          if (!u && !ended) { u = await next(limit); if (!u) ended = true; }
+          if (u) {
+            const t = Date.now(), n0 = size(u);
+            state({ busy: true });
+            const { left = [] } = await work(u, own.signal);
+            const ms = Date.now() - t;
+            softFails = rateFails = 0;
+            if (n0 >= limit * 0.6 && !u.scan) limit = Math.round(Math.min(roof, Math.max(MIN, Math.min(limit * 2, n0 * TARGET_MS / Math.max(ms, 1)))));
+            if (lanes < LANES && Date.now() - pausedTo > 30 * unitMs) lanes++;
+            if (left.length) again({ ...u, items: left }, { code: 'AI_EMPTY', message: 'AI tidak menjawab perenggan ini.' });
+          }
+        } catch (e) {
+          if (own.signal.aborted) return;
+          try { failed(u, e); } catch (x) { fatal = x; own.abort(); return; }
+        } finally { active--; }
+        if (u) nudge(); // kejutkan lorong lain hanya jika ada perubahan
+        if (!u && ended && !redo.length) { if (!active) return; await nap(400); }
+      }
+    }
+    try { await Promise.all(Array.from({ length: LANES }, (_, n) => lane(n))); } finally { sig.removeEventListener('abort', stop); own.abort(); }
+    if (fatal) throw fatal;
+    if (sig.aborted) throw aborted();
+  }
+  return { run };
 })();
 </script>
 <script>'use strict';
@@ -1020,7 +1130,7 @@ SB.api = (() => {
     shelf: 'M4 4v16M9 4v16M4 20h16M13 5l5-1 2 15-5 1z', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', gear: 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',
     back: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', plus: 'M12 5v14M5 12h14', list: 'M4 6h16M4 12h16M4 18h10', spark: 'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z',
     down: 'M12 4v11M7 11l5 5 5-5M5 20h14', full: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', play: 'M7 5l12 7-12 7z', stop: 'M6 6h12v12H6z', edit: 'M4 20l1-4L16 5l3 3L8 19z',
-    redo: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', check: 'M5 12l5 5 9-10', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', text: 'M4 18L9 6l5 12M6 14h6M15 18l3-7 3 7M16 16h4',
+    redo: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', check: 'M5 12l5 5 9-10', x: 'M6 6l12 12M18 6L6 18', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', text: 'M4 18L9 6l5 12M6 14h6M15 18l3-7 3 7M16 16h4',
     book: 'M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14', cloud: 'M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6z', swap: 'M4 9h15l-4-4M20 15H5l4 4', x: 'M6 6l12 12M18 6L6 18'
   };
   const ic = (n) => svg('svg', { class: 'i', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, svg('path', { d: ICON[n] }));
@@ -1137,13 +1247,14 @@ SB.api = (() => {
     if (!/\.pdf$/i.test(file.name)) { toast('Membuka buku…'); return addBook(await io.fromFile(file)); }
     if (job) return toast('Tunggu terjemahan semasa selesai dahulu.');
     const mode = select('Cara membaca PDF', [['auto', 'Automatik (disyorkan)'], ['image', 'Semua halaman sebagai gambar']], 'auto');
-    const ok = await dialog('Tambah PDF', h('div', { class: 'stack' }, h('label', { class: 'f' }, 'Cara membaca', mode), h('p', { class: 'hint' }, 'Automatik mengambil teks terus daripada PDF, dan mengenal pasti halaman imbasan serta tulisan Arab yang rosak. Pilih “gambar” untuk komik, jadual, susun atur dua lajur, atau PDF Arab dan Jawi yang hurufnya bercelaru. Halaman gambar menggunakan lebih banyak kuota AI.')), [['Batal', null, 'plain'], ['Buka PDF', true, 'pri']]);
+    const ok = await dialog('Tambah PDF', h('div', { class: 'stack' }, h('label', { class: 'f' }, 'Cara membaca', mode), h('p', { class: 'hint' }, 'Automatik mengambil teks terus daripada PDF, dan mengenal pasti halaman imbasan serta tulisan yang rosak (Arab, Hindi, Tamil dan seumpamanya). Pilih “gambar” untuk komik, jadual, susun atur dua lajur, atau PDF Arab dan Jawi yang hurufnya bercelaru. Halaman gambar menggunakan lebih banyak kuota AI.')), [['Batal', null, 'plain'], ['Buka PDF', true, 'pri']]);
     if (!ok || job) return;
     const ctl = new AbortController(); job = { ctl };
     try {
       drawJob('Membuka PDF…', 0);
       const made = await io.fromFile(file, { mode: mode.value, signal: ctl.signal, progress: (n, all) => drawJob(`Membaca halaman ${n} daripada ${all}`, n / all) });
       drawJob('Menyimpan buku…', 1); await addBook(made);
+      if (made.skipped) toast(`${made.skipped} halaman rosak dan tidak dapat dibaca.`, true);
     } catch (e) { if (e.code === 'ABORT') toast('Import dihentikan.'); else throw e; } finally { job = null; drawJob(); }
   });
   function pickFile() { const i = h('input', { type: 'file', accept: '.epub,.pdf,.txt,.md,application/epub+zip,application/pdf,text/plain', onchange: () => importFile(i.files[0]) }); i.click(); }
@@ -1370,18 +1481,38 @@ SB.api = (() => {
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.body.classList.remove('full'); });
 
   /* ── Terjemahan ── */
-  let jobAt = 0, jobTick = 0;
-  function drawJob(text, ratio) {
+  let jobTick = 0;
+  function drawJob(text, ratio, tail) { // tail(): teks hidup yang dikira semula setiap saat
     const box = $('#job');
-    clearInterval(jobTick);
-    if (text) { jobAt = Date.now(); jobTick = setInterval(() => { const n = Math.round((Date.now() - jobAt) / 1000), el = $('.secs', box); if (el && n > 4) el.textContent = ` ${n} saat`; }, 1000); }
+    clearInterval(jobTick); box.classList.remove('bad');
     if (!text) { box.hidden = true; return box.replaceChildren(); }
     box.hidden = false;
-    const m = h('i'); m.style.transform = `scaleX(${ratio})`;
+    const m = h('i'), t0 = Date.now(); m.style.transform = `scaleX(${Math.min(1, ratio)})`;
+    const live = h('span', { class: 'secs' }), tick = () => { const n = Math.round((Date.now() - t0) / 1000); live.textContent = tail ? tail() : n > 4 ? ` ${n} saat` : ''; };
     const mini = $('.mini', box) || h('span', { class: 'mini', 'aria-hidden': 'true' }, h('i'), h('i'));
-    box.replaceChildren(mini, h('div', {}, h('b', {}, text, h('span', { class: 'secs' })), h('div', { class: 'meter', role: 'progressbar', 'aria-label': 'Kemajuan terjemahan', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(ratio * 100) }, m)), btn('Henti', () => job?.ctl.abort(), 'danger', 'stop'));
+    box.replaceChildren(mini, h('div', {}, h('b', {}, text), live, h('div', { class: 'meter', role: 'progressbar', 'aria-label': 'Kemajuan terjemahan', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(ratio * 100) }, m)), btn('Henti', () => job?.ctl.abort(), 'danger', 'stop'));
+    tick(); jobTick = setInterval(tick, 1000);
   }
-  const wait = (ms, sig) => new Promise((res, rej) => { const t = setTimeout(res, ms); sig.addEventListener('abort', () => { clearTimeout(t); rej(Object.assign(new Error('Dihentikan'), { code: 'ABORT' })); }, { once: true }); });
+  function jobProblem(title, detail, retry) { // kekal di skrin sehingga ditutup, bukan mesej yang hilang sendiri
+    const box = $('#job');
+    clearInterval(jobTick); box.hidden = false; box.classList.add('bad');
+    box.replaceChildren(h('div', { role: 'alert' }, h('b', {}, title), h('p', {}, detail)), h('div', { class: 'row' }, retry && btn('Cuba lagi', () => { drawJob(); retry(); }, 'pri', 'redo'), btn('Tutup', () => drawJob(), 'plain')));
+  }
+  const mins = (s) => (s < 60 ? `${Math.max(5, Math.round(s / 5) * 5)} saat` : `${Math.round(s / 60)} minit`);
+
+  const HELP = {
+    QUOTA_AI: 'Untuk had yang lebih tinggi, aktifkan bil dalam Google AI Studio.',
+    AUTH: 'Buka Tetapan dan masukkan semula Kod Akses.', KEY: 'Buka Apps Script > Project Settings > Script Properties dan semak GEMINI_API_KEY.', NOT_SETUP: 'Ikut Bahagian 1 dalam panduan pemasangan.',
+    NET: 'Buka Tetapan dan tekan “Simpan dan uji” untuk mengetahui bahagian yang bermasalah.', BUSY: 'Biasanya pulih dalam beberapa minit.', QUOTA: 'Had ini ditetapkan dalam Apps Script (DAILY_CHAR_LIMIT) untuk melindungi akaun anda.'
+  };
+  async function backendOk(sig) { // sekali setiap sesi: sahkan sambungan dan versi sebelum kerja panjang
+    if (api.version() >= api.NEED) return true;
+    drawJob('Menyambung ke Apps Script…', 0);
+    await api.call('ping', {}, sig);
+    if (api.version() >= api.NEED) return true;
+    drawJob();
+    return !!(await dialog('Kod Apps Script perlu dikemas kini', h('div', { class: 'stack' }, h('p', {}, 'Laman ini versi baharu, tetapi Apps Script anda masih versi lama. Terjemahan akan perlahan atau gagal, dan halaman bergambar tidak dapat dibaca.'), h('p', {}, 'Tampal Code.txt yang baharu, tekan Save, kemudian Deploy > Manage deployments > ikon pensel > Version: New version > Deploy.')), [['Batal', null, 'plain'], ['Teruskan juga', true, 'pri']]));
+  }
 
   const translate = guard(async (chapters, only) => {
     if (!api.ready()) {
@@ -1395,84 +1526,94 @@ SB.api = (() => {
     if (job) return;
     const ctl = new AbortController(), sig = ctl.signal;
     job = { ctl, id: book.id };
-    let missed = 0, did = 0;
+    const missed = [], start = Date.now();
+    let did = 0, lite = false, note = null, awake = null;
     const live = () => R && R.book.id === book.id && R.lang === lang;
-    try {
-      const need = chapters.filter((c) => only || (book.progress?.[lang]?.[c] || 0) < book.toc[c].n);
-      for (const [k, c] of need.entries()) {
-        const ch = await db.chapter(book.id, c), have = (await db.trans(book.id, lang, c)).items;
-        const todo = (only || [-1, ...ch.paras.keys()]).filter((i) => only || !have[i]);
-        const scans = new Set(ch.scans), unread = (i) => scans.has(i) && (only || !ch.paras[i] || ch.paras[i].length > 5500);
-        const label = `${book.title}: bab ${c + 1}${need.length > 1 ? ` (${k + 1}/${need.length})` : ''}`;
-        const refresh = async (rec, got) => {
-          if (!live()) return;
-          if (R.c === c) {
-            R.items = rec.items;
-            if (got[-1]) { const y = scrollY; if (!$('#txt textarea')) { drawText(); scrollTo(0, y); } }
-            for (const i of Object.keys(got)) { const el = $(`.pair[data-i="${i}"]`); if (el && !$('textarea', el)) { const f = pair(R.paras[i], Number(i)); f.classList.add('fresh'); el.replaceWith(f); } }
-          }
-          R.book.progress = (await db.book(book.id))?.progress || {};
-        };
-        const readPage = async (i) => { // satu halaman gambar: baca tulisan dan terjemah serentak
-          const f = ch.figs?.[i]?.[0], rec = f && (await db.image(book.id, f[0]));
-          if (!rec) return;
-          const r = await api.call('readPage', { image: await io.toBase64(rec.blob), targetLang: lang, srcLang: book.srcLang, style: book.style, turath: !!book.turath, tier: prefs.tier, glossary: book.glossary, context: (have[i - 1]?.t || '').slice(-1500), bookTitle: book.title }, sig);
-          const text = String(r.source || '').slice(0, 20000), got = { [i]: { t: String(r.translation || '').slice(0, 40000) } };
-          await db.setPara(book.id, c, i, text); ch.paras[i] = text; if (live() && R.c === c) R.paras[i] = text;
-          const out = await db.mergeTrans(book.id, lang, c, got, { keepExisting: !only });
-          if (!out) throw Object.assign(new Error(''), { code: 'ABORT' });
-          Object.assign(have, out.items); did++; await refresh(out, got);
-        };
-        for (let a = 0; a < todo.length;) {
-          if (unread(todo[a])) {
-            const i = todo[a];
-            for (let t = 0; ; t++) {
-              drawJob(`${label}, halaman bergambar ${[...scans].indexOf(i) + 1}/${scans.size}`, (k + a / todo.length) / need.length);
-              try { await readPage(i); break; } catch (e) {
-                if (!['RATE', 'BUSY', 'NET', 'AI_EMPTY'].includes(e.code) || (e.code === 'NET' && !navigator.onLine)) throw e;
-                if (t === 2) { if (e.code === 'AI_EMPTY') { missed++; break; } throw e; }
-                drawJob(`Percubaan ${t + 2}/3: ${e.message}`, (k + a / todo.length) / need.length);
-                await wait(e.code === 'RATE' ? 20000 : e.code === 'AI_EMPTY' ? 800 : 3000 * (t + 1), sig);
-              }
-            }
-            a++; continue;
-          }
-          drawJob(label, (k + a / todo.length) / need.length);
-          const items = []; let size = 0;
-          while (a < todo.length && items.length < 15 && !unread(todo[a])) {
-            const text = todo[a] === -1 ? ch.title : ch.paras[todo[a]];
-            if (items.length && size + text.length > 6000) break;
-            items.push({ id: todo[a++], text }); size += text.length;
-          }
-          const context = [items[0].id - 2, items[0].id - 1].map((i) => i >= 0 && have[i]?.t).filter(Boolean).join('\n').slice(-1500);
-          let pending = items;
-          for (let t = 0; t < 4 && pending.length; t++) {
-            try {
-              const r = await api.call('translateBatch', { items: pending, targetLang: lang, srcLang: book.srcLang, style: book.style, turath: !!book.turath, tier: prefs.tier, glossary: book.glossary, context, bookTitle: book.title }, sig);
-              const ask = new Set(pending.map((x) => x.id)), got = {};
-              for (const x of r.translations) if (ask.has(x.id) && typeof x.text === 'string') got[x.id] = { t: x.text.slice(0, 40000) };
-              const rec = await db.mergeTrans(book.id, lang, c, got, { keepExisting: !only }); // simpan selepas setiap kelompok
-              if (!rec) throw Object.assign(new Error(''), { code: 'ABORT' });
-              Object.assign(have, rec.items); did += Object.keys(got).length;
-              pending = pending.filter((x) => !got[x.id]);
-              await refresh(rec, got);
-            } catch (e) {
-              if (!['RATE', 'BUSY', 'NET', 'AI_EMPTY'].includes(e.code) || t === 3 || (e.code === 'NET' && !navigator.onLine)) { if (e.code === 'AI_EMPTY') break; throw e; }
-              drawJob(`Percubaan ${t + 2}/4: ${e.message}`, (k + a / todo.length) / need.length);
-              await wait(e.code === 'RATE' ? 20000 : e.code === 'AI_EMPTY' ? 800 : 3000 * (t + 1), sig);
-            }
-          }
-          missed += pending.length;
+    const need = chapters.filter((c) => only || (book.progress?.[lang]?.[c] || 0) < book.toc[c].n);
+    const total = only ? only.length : need.reduce((a, c) => a + book.toc[c].n - (book.progress?.[lang]?.[c] || 0), 0);
+    const status = () => {
+      const n = Math.min(did, total), left = did > 2 ? ((Date.now() - start) / 1000 / did) * (total - n) : 0;
+      drawJob(did ? `${n} daripada ${total} perenggan siap` : 'Menghantar bahagian pertama kepada AI…', n / Math.max(1, total), note?.until > Date.now()
+        ? () => { const s = Math.ceil((note.until - Date.now()) / 1000); return s > 0 ? ` ${note.why} ${s} saat` : ' Menyambung semula…'; }
+        : did ? () => `${left > 4 ? ` Baki kira-kira ${mins(left)}.` : ''}${lite ? ' Model utama sibuk atau kuotanya habis, jadi model ringan digunakan.' : ''}` : null);
+    };
+    const share = () => ({ targetLang: lang, srcLang: book.srcLang, style: book.style, turath: !!book.turath, tier: prefs.tier, glossary: book.glossary, bookTitle: book.title });
+
+    async function store(ch, got) { // simpan dan papar sebaik sahaja setiap kelompok siap
+      const rec = await db.mergeTrans(book.id, lang, ch.c, got, { keepExisting: !only });
+      if (!rec) throw Object.assign(new Error('Buku telah dipadam.'), { code: 'ABORT' });
+      const ids = Object.keys(got).map(Number);
+      Object.assign(ch.have, rec.items); did += ids.filter((i) => i >= 0).length; ch.left -= ids.length;
+      if (live()) {
+        if (R.c === ch.c) {
+          Object.assign(R.items, rec.items);
+          if (got[-1]) { const y = scrollY; if (!$('#txt textarea')) { drawText(); scrollTo(0, y); } }
+          for (const i of ids) { const el = $(`.pair[data-i="${i}"]`); if (el && !$('textarea', el)) { const f = pair(R.paras[i], i); f.classList.add('fresh'); el.replaceWith(f); } }
         }
-        if (live()) { const li = document.querySelectorAll('.toc button')[c]; if (li && (R.book.progress?.[lang]?.[c] || 0) >= book.toc[c].n && !$('svg', li)) li.append(ic('check')); }
-        if (prefs.autosync && !only) await pushChapter(book, lang, c).catch(fail);
+        R.book.progress = (await db.book(book.id))?.progress || {};
+        if (!ch.left) { const li = document.querySelectorAll('.toc button')[ch.c]; if (li && (R.book.progress?.[lang]?.[ch.c] || 0) >= book.toc[ch.c].n && !$('svg', li)) li.append(ic('check')); }
       }
-      if (missed) toast(`${missed} perenggan belum berjaya diterjemah. Tekan “Terjemah bab” untuk mencuba semula.`, true);
+      if (!ch.left && !ch.sent && prefs.autosync && !only) { ch.sent = true; await pushChapter(book, lang, ch.c).catch(fail); }
+    }
+    async function* units() { // satu bab dibuka pada satu masa; had saiz datang daripada enjin
+      let limit = yield;
+      for (const c of need) {
+        const data = await db.chapter(book.id, c), have = { ...(await db.trans(book.id, lang, c)).items };
+        const todo = (only || [-1, ...data.paras.keys()]).filter((i) => only || !have[i]), scans = new Set(data.scans);
+        const ch = { ...data, c, have, left: todo.length }, unread = (i) => scans.has(i) && (only || !ch.paras[i] || ch.paras[i].length > 5500);
+        const blank = only ? [] : todo.filter((i) => !ch.paras[i] && data.blank?.includes(i)); // sudah diketahui tiada tulisan: tidak perlu dihantar semula
+        if (blank.length) { await store(ch, Object.fromEntries(blank.map((i) => [i, { t: '' }]))); blank.forEach((i) => todo.splice(todo.indexOf(i), 1)); }
+        const text = (i) => (i === -1 ? ch.title : ch.paras[i]);
+        for (let a = 0; a < todo.length;) {
+          if (unread(todo[a])) { limit = yield { ch, scan: true, items: [{ id: todo[a++], text: '' }] }; continue; }
+          const items = []; let n = 0;
+          while (a < todo.length && items.length < 25 && !unread(todo[a])) {
+            const t = text(todo[a]);
+            if (items.length && n + t.length > limit) break;
+            items.push({ id: todo[a++], text: t }); n += t.length;
+          }
+          limit = yield { ch, items };
+        }
+      }
+      return null;
+    }
+    async function work(u, s) {
+      const { ch } = u, first = u.items[0].id;
+      const context = [first - 2, first - 1].map((i) => i >= 0 && (ch.have[i]?.t || ch.paras[i])).filter(Boolean).join('\n').slice(-1500);
+      if (u.scan) { // satu halaman gambar: baca tulisan dan terjemah serentak
+        const f = ch.figs?.[first]?.[0], rec = f && (await db.image(book.id, f[0]));
+        if (!rec) throw Object.assign(new Error('Gambar halaman tidak ditemui.'), { code: 'AI_EMPTY' });
+        const r = await api.call('readPage', { ...share(), tier: u.tier || prefs.tier, translationOnly: !!u.plain, image: await io.toBase64(rec.blob), context }, s);
+        lite = lite || (r.model === 'lite' && prefs.tier !== 'lite');
+        const text = String(r.source || '').slice(0, 20000);
+        await db.setPara(book.id, ch.c, first, text, !text && !r.translation); ch.paras[first] = text; if (live() && R.c === ch.c) R.paras[first] = text;
+        await store(ch, { [first]: { t: String(r.translation || '').slice(0, 40000) } });
+        note = null; status(); return {};
+      }
+      const r = await api.call('translateBatch', { ...share(), tier: u.tier || prefs.tier, items: u.items, context }, s);
+      lite = lite || (r.model === 'lite' && prefs.tier !== 'lite');
+      const ask = new Set(u.items.map((x) => x.id)), got = {};
+      for (const x of r.translations) if (ask.has(x.id) && typeof x.text === 'string') got[x.id] = { t: x.text.slice(0, 40000) };
+      await store(ch, got);
+      note = null; status();
+      return { left: u.items.filter((x) => !got[x.id]) };
+    }
+
+    try {
+      if (!(await backendOk(sig))) return drawJob();
+      status();
+      awake = await navigator.wakeLock?.request('screen').catch(() => null); // skrin telefon tidak terpadam di tengah kerja
+      const gen = units(); await gen.next();
+      await SB.engine.run({ next: async (limit) => (await gen.next(limit)).value || null, work, sig, lost: (u, e) => { missed.push(...u.items.map(() => e)); u.ch.left -= u.items.length; }, state: (x) => { if (x.why) { note = x; status(); } }, unitMs: SB.unitMs });
+      drawJob();
+      if (missed.length) jobProblem(`${missed.length} perenggan belum berjaya diterjemah.`, `${missed.at(-1).message} Perenggan lain sudah siap dan disimpan.`, () => reTry());
       else { toast(need.length ? 'Terjemahan siap.' : 'Semua bab ini sudah diterjemah.'); if (did && !only) party(); }
     } catch (e) {
+      drawJob();
       if (e.code === 'ABORT') toast('Dihentikan. Terjemahan yang siap telah disimpan.');
-      else { fail(e); if (did) toast('Bahagian yang siap telah disimpan.'); }
-    } finally { job = null; drawJob(); }
+      else { if (!e.code) console.error(e); jobProblem(e.code ? e.message : 'Sesuatu tidak kena.', `${did ? `${did} perenggan yang siap telah disimpan. ` : ''}${HELP[e.code] || ''}`, () => reTry()); }
+    } finally { job = null; awake?.release?.().catch(() => {}); }
+    function reTry() { if (live()) translate(chapters, only); else go(`#baca/${book.id}`); }
   });
 
   /* ── Google Sheets ── */
@@ -1644,10 +1785,25 @@ SB.api = (() => {
     const url = h('input', { type: 'url', value: cfg.url, placeholder: 'https://script.google.com/macros/s/…/exec', autocomplete: 'off', spellcheck: 'false' }), code = h('input', { type: 'password', value: cfg.code, autocomplete: 'off', spellcheck: 'false' }), keep = h('input', { type: 'checkbox', checked: api.remembered() });
     const test = guard(async () => {
       api.save(url.value.trim(), code.value.trim(), keep.checked);
-      toast('Menguji sambungan…');
-      const r = await api.call('ping');
-      if (r.ready) toast('Berjaya disambungkan. Terjemahan AI sedia digunakan.'); else toast('Disambungkan, tetapi GEMINI_API_KEY belum diisi dalam Script Properties.', true);
+      await check();
     });
+    const report = h('ul', { class: 'checks', 'aria-live': 'polite' });
+    async function check() { // uji setiap mata rantai supaya punca sebenar kelihatan
+      const line = (ok, t) => report.append(h('li', { class: ok ? 'ok' : 'no' }, ic(ok ? 'check' : 'x'), h('span', {}, t)));
+      report.replaceChildren(h('li', {}, 'Menguji Apps Script…'));
+      try {
+        const t = Date.now(), r = await api.call('ping'), s = ((Date.now() - t) / 1000).toFixed(1);
+        report.replaceChildren(); line(true, `Apps Script menjawab dalam ${s} saat.`);
+        if (api.version() < api.NEED) return line(false, 'Code.gs anda versi lama. Tampal Code.txt baharu, kemudian Deploy > Manage deployments > pensel > New version > Deploy.');
+        line(true, 'Code.gs versi terkini.');
+        if (!r.ready) return line(false, 'GEMINI_API_KEY belum diisi dalam Script Properties.');
+        const wait = h('li', {}, 'Meminta AI menterjemah satu ayat…'); report.append(wait);
+        let d; try { d = await api.call('diagnose', { tier: prefs.tier }); } finally { wait.remove(); }
+        line(true, `AI menterjemah dalam ${(d.ms / 1000).toFixed(1)} saat.`);
+        if (d.model !== prefs.tier) line(false, 'Kuota model pilihan anda habis atau model itu sibuk, jadi model lain digunakan buat sementara.');
+        toast('Berjaya disambungkan. Terjemahan AI sedia digunakan.');
+      } catch (e) { if ($('.ok', report) === null) report.replaceChildren(); line(false, `${e.message} ${HELP[e.code] && e.code !== 'NET' ? HELP[e.code] : ''}`); }
+    }
     const legacy = indexedDB.databases ? (await indexedDB.databases()).some((d) => d.name === 'ai_book_translator_db') : false;
     const migrate = guard(async () => {
       const to = select('Bahasa terjemahan lama', langList(), 'ms');
@@ -1670,7 +1826,7 @@ SB.api = (() => {
         h('ol', { class: 'steps' }, h('li', {}, 'Tampal kod Code.gs dalam Google Sheets → Extensions → Apps Script.'), h('li', {}, 'Isi GEMINI_API_KEY dalam Script Properties, kemudian jalankan fungsi setup untuk mendapatkan Kod Akses.'), h('li', {}, 'Deploy sebagai Web app, kemudian isi dua ruangan di bawah.')),
         h('label', { class: 'f' }, 'URL Web App', url), h('label', { class: 'f' }, 'Kod Akses', code, h('small', {}, 'Ini bukan kunci Gemini. Jangan sekali-kali masukkan kunci Gemini di sini.')),
         h('label', { class: 'c' }, keep, 'Ingat Kod Akses pada peranti ini (jangan pilih pada komputer kongsi)'),
-        h('div', { class: 'row' }, btn('Simpan dan uji', test, 'pri'), btn('Putuskan sambungan', () => { api.clear(); toast('Sambungan dibuang daripada peranti ini.'); route(); }, 'plain'))),
+        h('div', { class: 'row' }, btn('Simpan dan uji', test, 'pri'), btn('Putuskan sambungan', () => { api.clear(); toast('Sambungan dibuang daripada peranti ini.'); route(); }, 'plain')), report),
       h('div', { class: 'panel stack' }, h('h3', {}, 'Terjemahan'),
         h('label', { class: 'f' }, 'Model AI', select('Model AI', TIERS, prefs.tier, (v) => SB.savePrefs({ tier: v }))),
         h('label', { class: 'c' }, h('input', { type: 'checkbox', checked: prefs.autosync, onchange: (e) => SB.savePrefs({ autosync: e.target.checked }) }), 'Simpan terjemahan dan nota ke Google Sheets secara automatik')),
